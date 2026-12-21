@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>joaozinho.dev</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #151921;
+      --surface-hover: #1d232f;
+      --border: #262e3d;
+      --text: #eef1f6;
+      --muted: #93a0b4;
+      --accent: #f7931a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      background: radial-gradient(circle at top, #181e29 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.5;
+    }
+
+    main {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .link-tag {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .crypto-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      text-align: left;
+      cursor: pointer;
+      padding: 0.35rem 0.25rem;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    .copy-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .copy-label {
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .copy-val {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .copy-hint {
+      color: var(--muted);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img
+      class="avatar"
+      src="https://avatars.githubusercontent.com/u/105161249?v=4"
+      alt="joaozinho avatar"
+    >
+    <h1>hello there im joaozinho the bald rabbit</h1>
+    <p class="subtitle">Bitcoin • Python • Rust • Nix • C</p>
+
+    <nav class="links" aria-label="Links">
+      <a class="link-btn" href="https://github.com/joaozinhom" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <span class="link-tag">@joaozinhom</span>
+      </a>
+      <a class="link-btn" href="https://primal.net/p/nprofile1qqs0xwjg3fwjrqm3anxlgq0t48wg8n9zp8007ryl034nckyljdaktmqm4mmyv" target="_blank" rel="noopener noreferrer">
+        <span>Nostr (Primal)</span>
+        <span class="link-tag">primal.net</span>
+      </a>
+      <a class="link-btn" href="mailto:joaomcr@proton.me">
+        <span>Email</span>
+        <span class="link-tag">joaomcr@proton.me</span>
+      </a>
+      <a class="link-btn" href="https://monkeytype.com/profile/joaozinho" target="_blank" rel="noopener noreferrer">
+        <span>Monkeytype</span>
+        <span class="link-tag">@joaozinho</span>
+      </a>
+      <a class="link-btn" href="https://www.codewars.com/users/j-moreno-c-r" target="_blank" rel="noopener noreferrer">
+        <span>Codewars</span>
+        <span class="link-tag">joaozinhom</span>
+      </a>
+      <a class="link-btn" href="https://open.spotify.com/user/5ie8iv1ph4zkt0hm0jfnqxh8q?si=e754b2185aec4e14" target="_blank" rel="noopener noreferrer">
+        <span>Spotify</span>
+        <span class="link-tag">profile</span>
+      </a>
+    </nav>
+
+    <section class="crypto-box" aria-label="Crypto and Keys">
+      <button class="copy-row" type="button" data-copy="joaozinho@zbd.gg">
+        <span class="copy-label">⚡ LN</span>
+        <span class="copy-val">joaozinho@zbd.gg</span>
+        <span class="copy-hint">copy</span>
+      </button>
+      <button class="copy-row" type="button" data-copy="npub17vay3zjayxphrmxd7sq7h2wus0x2yzw7luxf7lrt83vflymmvhkq4yc8k2">
+        <span class="copy-label">🦩 npub</span>
+        <span class="copy-val">npub17vay3zjayxphrmxd7sq7h2wus0x2yzw7luxf7lrt83vflymmvhkq4yc8k2</span>
+        <span class="copy-hint">copy</span>
+      </button>
+      <button class="copy-row" type="button" data-copy="39163CE12ADCDC208095959B2FDC1C998EC79D5D">
+        <span class="copy-label">🔑 PGP</span>
+        <span class="copy-val">39163CE12ADCDC208095959B2FDC1C998EC79D5D</span>
+        <span class="copy-hint">copy</span>
+      </button>
+    </section>
+
+    <footer>
+      <i>Nix user btw</i>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-row').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy;
+        const hint = btn.querySelector('.copy-hint');
+        try {
+          await navigator.clipboard.writeText(value);
+          hint.textContent = 'copied!';
+          setTimeout(() => { hint.textContent = 'copy'; }, 1500);
+        } catch {
+          hint.textContent = 'error';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
