@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="64" viewBox="0 0 54 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.5s steps(1, end) infinite; }
+    .f2 { animation: s2 0.5s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- Dune Sandworm (Shai-Hulud undulating) -->
+  <g class="f1">
+    <!-- Tail -->
+    <rect x="2" y="13" width="4" height="3" fill="#85613a"/>
+    <rect x="6" y="11" width="5" height="5" fill="#b88c58"/>
+    <rect x="7" y="11" width="3" height="1" fill="#d9b584"/>
+    <rect x="10" y="12" width="1" height="4" fill="#593e24"/>
+    <!-- First hump up -->
+    <rect x="11" y="8" width="8" height="8" fill="#b88c58"/>
+    <rect x="12" y="8" width="6" height="1" fill="#d9b584"/>
+    <rect x="14" y="8" width="1" height="8" fill="#593e24"/>
+    <rect x="18" y="9" width="1" height="7" fill="#593e24"/>
+    <!-- Mid dip -->
+    <rect x="19" y="10" width="8" height="6" fill="#9c7346"/>
+    <rect x="22" y="10" width="1" height="6" fill="#593e24"/>
+    <rect x="26" y="10" width="1" height="6" fill="#593e24"/>
+    <!-- Second hump up -->
+    <rect x="27" y="7" width="9" height="9" fill="#b88c58"/>
+    <rect x="28" y="7" width="7" height="1" fill="#d9b584"/>
+    <rect x="30" y="7" width="1" height="9" fill="#593e24"/>
+    <rect x="34" y="7" width="1" height="9" fill="#593e24"/>
+    <!-- Head & toothy maw -->
+    <rect x="36" y="5" width="12" height="11" fill="#b88c58"/>
+    <rect x="37" y="5" width="9" height="1" fill="#d9b584"/>
+    <rect x="40" y="5" width="1" height="11" fill="#593e24"/>
+    <rect x="44" y="5" width="1" height="11" fill="#593e24"/>
+    <rect x="47" y="6" width="4" height="9" fill="#85613a"/>
+    <rect x="48" y="7" width="4" height="7" fill="#1f1512"/>
+    <rect x="49" y="6" width="2" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="8" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="10" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="12" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="49" y="14" width="2" height="1" fill="#e6dfd3"/>
+    <!-- Sand dust -->
+    <rect x="4" y="15" width="2" height="1" fill="#c9a675"/>
+    <rect x="21" y="15" width="2" height="1" fill="#c9a675"/>
+    <rect x="46" y="15" width="3" height="1" fill="#c9a675"/>
+  </g>
+  <g class="f2">
+    <!-- Tail -->
+    <rect x="2" y="12" width="4" height="4" fill="#85613a"/>
+    <rect x="6" y="9" width="5" height="7" fill="#b88c58"/>
+    <rect x="7" y="9" width="3" height="1" fill="#d9b584"/>
+    <rect x="10" y="10" width="1" height="6" fill="#593e24"/>
+    <!-- First dip -->
+    <rect x="11" y="10" width="8" height="6" fill="#9c7346"/>
+    <rect x="14" y="10" width="1" height="6" fill="#593e24"/>
+    <rect x="18" y="10" width="1" height="6" fill="#593e24"/>
+    <!-- Mid hump up -->
+    <rect x="19" y="7" width="8" height="9" fill="#b88c58"/>
+    <rect x="20" y="7" width="6" height="1" fill="#d9b584"/>
+    <rect x="22" y="7" width="1" height="9" fill="#593e24"/>
+    <rect x="26" y="8" width="1" height="8" fill="#593e24"/>
+    <!-- Second dip -->
+    <rect x="27" y="9" width="9" height="7" fill="#9c7346"/>
+    <rect x="30" y="9" width="1" height="7" fill="#593e24"/>
+    <rect x="34" y="9" width="1" height="7" fill="#593e24"/>
+    <!-- Head & toothy maw raised 1px -->
+    <rect x="36" y="4" width="12" height="12" fill="#b88c58"/>
+    <rect x="37" y="4" width="9" height="1" fill="#d9b584"/>
+    <rect x="40" y="4" width="1" height="12" fill="#593e24"/>
+    <rect x="44" y="4" width="1" height="12" fill="#593e24"/>
+    <rect x="47" y="5" width="4" height="9" fill="#85613a"/>
+    <rect x="48" y="6" width="4" height="7" fill="#1f1512"/>
+    <rect x="49" y="5" width="2" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="7" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="9" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="51" y="11" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="49" y="13" width="2" height="1" fill="#e6dfd3"/>
+    <!-- Sand dust -->
+    <rect x="1" y="15" width="2" height="1" fill="#c9a675"/>
+    <rect x="15" y="15" width="2" height="1" fill="#c9a675"/>
+    <rect x="33" y="15" width="2" height="1" fill="#c9a675"/>
+  </g>
+</svg>

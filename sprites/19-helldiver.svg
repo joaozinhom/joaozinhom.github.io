@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="64" viewBox="0 0 18 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.44s steps(1, end) infinite; }
+    .f2 { animation: s2 0.44s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- Helldiver (standard B-01 Tactical armor & cape) -->
+  <g class="f1">
+    <!-- Cape -->
+    <rect x="2" y="6" width="4" height="8" fill="#1e1f26"/>
+    <rect x="2" y="13" width="4" height="1" fill="#e8c43a"/>
+    <!-- Helmet -->
+    <rect x="6" y="2" width="5" height="4" fill="#2b2c36"/>
+    <rect x="7" y="2" width="3" height="1" fill="#e8c43a"/>
+    <rect x="9" y="3" width="2" height="2" fill="#181920"/>
+    <!-- Armor & rifle -->
+    <rect x="6" y="6" width="6" height="5" fill="#2d2f3a"/>
+    <rect x="6" y="6" width="2" height="2" fill="#e8c43a"/>
+    <rect x="11" y="7" width="5" height="2" fill="#4f5463"/>
+    <rect x="14" y="8" width="1" height="1" fill="#e8c43a"/>
+    <!-- Legs -->
+    <rect x="7" y="11" width="4" height="2" fill="#252630"/>
+    <rect x="6" y="13" width="2" height="3" fill="#252630"/>
+    <rect x="10" y="13" width="2" height="3" fill="#252630"/>
+  </g>
+  <g class="f2">
+    <!-- Cape billowing -->
+    <rect x="1" y="5" width="5" height="8" fill="#1e1f26"/>
+    <rect x="1" y="12" width="5" height="1" fill="#e8c43a"/>
+    <!-- Helmet -->
+    <rect x="6" y="1" width="5" height="4" fill="#2b2c36"/>
+    <rect x="7" y="1" width="3" height="1" fill="#e8c43a"/>
+    <rect x="9" y="2" width="2" height="2" fill="#181920"/>
+    <!-- Armor & rifle -->
+    <rect x="6" y="5" width="6" height="5" fill="#2d2f3a"/>
+    <rect x="6" y="5" width="2" height="2" fill="#e8c43a"/>
+    <rect x="11" y="6" width="5" height="2" fill="#4f5463"/>
+    <rect x="14" y="7" width="1" height="1" fill="#e8c43a"/>
+    <!-- Legs -->
+    <rect x="8" y="10" width="2" height="6" fill="#252630"/>
+  </g>
+</svg>

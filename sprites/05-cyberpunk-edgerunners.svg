@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 80 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.44s steps(1, end) infinite; }
+    .f2 { animation: s2 0.44s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- Cyberpunk Edgerunners: Kiwi, Dorio, Maine, Rebecca, Lucy, David -->
+  <g class="f1">
+    <!-- Kiwi -->
+    <rect x="3" y="1" width="5" height="3" fill="#5ec2d9"/>
+    <rect x="5" y="4" width="3" height="2" fill="#d95338"/>
+    <rect x="3" y="6" width="5" height="6" fill="#423059"/>
+    <rect x="3" y="12" width="2" height="4" fill="#252130"/>
+    <rect x="6" y="12" width="2" height="4" fill="#252130"/>
+    <!-- Dorio -->
+    <rect x="16" y="2" width="5" height="2" fill="#6b4a35"/>
+    <rect x="17" y="4" width="4" height="2" fill="#d6a580"/>
+    <rect x="20" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="15" y="6" width="7" height="4" fill="#2b2936"/>
+    <rect x="17" y="6" width="3" height="2" fill="#d97a38"/>
+    <rect x="16" y="10" width="5" height="3" fill="#3a3d4a"/>
+    <rect x="15" y="13" width="2" height="3" fill="#2b2936"/>
+    <rect x="20" y="13" width="2" height="3" fill="#2b2936"/>
+    <!-- Maine -->
+    <rect x="30" y="1" width="6" height="2" fill="#25232b"/>
+    <rect x="31" y="3" width="5" height="2" fill="#b38262"/>
+    <rect x="35" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="29" y="5" width="8" height="6" fill="#353845"/>
+    <rect x="31" y="5" width="4" height="1" fill="#d97a38"/>
+    <rect x="36" y="6" width="2" height="4" fill="#9ea7b3"/>
+    <rect x="30" y="11" width="6" height="2" fill="#262830"/>
+    <rect x="29" y="13" width="2" height="3" fill="#262830"/>
+    <rect x="35" y="13" width="2" height="3" fill="#262830"/>
+    <!-- Rebecca (short + big cyber hands) -->
+    <rect x="44" y="5" width="6" height="2" fill="#56c47e"/>
+    <rect x="44" y="6" width="1" height="2" fill="#d96298"/>
+    <rect x="45" y="7" width="4" height="2" fill="#c2e3d4"/>
+    <rect x="48" y="7" width="1" height="1" fill="#e6c84c"/>
+    <rect x="45" y="9" width="4" height="3" fill="#2b2834"/>
+    <rect x="49" y="10" width="2" height="2" fill="#c94452"/>
+    <rect x="44" y="12" width="2" height="4" fill="#c2e3d4"/>
+    <rect x="48" y="12" width="2" height="4" fill="#c2e3d4"/>
+    <!-- Lucy -->
+    <rect x="57" y="2" width="5" height="3" fill="#e3e8f0"/>
+    <rect x="56" y="4" width="1" height="2" fill="#66d9e8"/>
+    <rect x="61" y="4" width="1" height="1" fill="#d96298"/>
+    <rect x="58" y="4" width="3" height="2" fill="#ebd0be"/>
+    <rect x="60" y="4" width="1" height="1" fill="#b864a8"/>
+    <rect x="57" y="6" width="5" height="4" fill="#e3e8f0"/>
+    <rect x="58" y="8" width="3" height="3" fill="#22202b"/>
+    <rect x="57" y="11" width="2" height="5" fill="#22202b"/>
+    <rect x="61" y="11" width="2" height="5" fill="#22202b"/>
+    <!-- David -->
+    <rect x="70" y="1" width="5" height="3" fill="#2b2733"/>
+    <rect x="71" y="4" width="4" height="2" fill="#e0b592"/>
+    <rect x="74" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="69" y="6" width="6" height="5" fill="#e8c838"/>
+    <rect x="70" y="6" width="1" height="2" fill="#56b868"/>
+    <rect x="70" y="11" width="4" height="2" fill="#282a36"/>
+    <rect x="69" y="13" width="2" height="2" fill="#282a36"/>
+    <rect x="73" y="13" width="2" height="2" fill="#282a36"/>
+    <rect x="69" y="15" width="2" height="1" fill="#c94444"/>
+    <rect x="73" y="15" width="2" height="1" fill="#c94444"/>
+  </g>
+  <g class="f2">
+    <!-- Kiwi -->
+    <rect x="3" y="0" width="5" height="3" fill="#5ec2d9"/>
+    <rect x="5" y="3" width="3" height="2" fill="#d95338"/>
+    <rect x="3" y="5" width="5" height="6" fill="#423059"/>
+    <rect x="4" y="11" width="3" height="5" fill="#252130"/>
+    <!-- Dorio -->
+    <rect x="16" y="1" width="5" height="2" fill="#6b4a35"/>
+    <rect x="17" y="3" width="4" height="2" fill="#d6a580"/>
+    <rect x="20" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="15" y="5" width="7" height="4" fill="#2b2936"/>
+    <rect x="17" y="5" width="3" height="2" fill="#d97a38"/>
+    <rect x="16" y="9" width="5" height="3" fill="#3a3d4a"/>
+    <rect x="17" y="12" width="3" height="4" fill="#2b2936"/>
+    <!-- Maine -->
+    <rect x="30" y="0" width="6" height="2" fill="#25232b"/>
+    <rect x="31" y="2" width="5" height="2" fill="#b38262"/>
+    <rect x="35" y="2" width="1" height="1" fill="#1b1820"/>
+    <rect x="29" y="4" width="8" height="6" fill="#353845"/>
+    <rect x="31" y="4" width="4" height="1" fill="#d97a38"/>
+    <rect x="36" y="5" width="2" height="4" fill="#9ea7b3"/>
+    <rect x="30" y="10" width="6" height="2" fill="#262830"/>
+    <rect x="31" y="12" width="4" height="4" fill="#262830"/>
+    <!-- Rebecca -->
+    <rect x="44" y="4" width="6" height="2" fill="#56c47e"/>
+    <rect x="44" y="5" width="1" height="2" fill="#d96298"/>
+    <rect x="45" y="6" width="4" height="2" fill="#c2e3d4"/>
+    <rect x="48" y="6" width="1" height="1" fill="#e6c84c"/>
+    <rect x="45" y="8" width="4" height="3" fill="#2b2834"/>
+    <rect x="49" y="9" width="2" height="2" fill="#c94452"/>
+    <rect x="46" y="11" width="2" height="5" fill="#c2e3d4"/>
+    <!-- Lucy -->
+    <rect x="57" y="1" width="5" height="3" fill="#e3e8f0"/>
+    <rect x="56" y="3" width="1" height="2" fill="#66d9e8"/>
+    <rect x="61" y="3" width="1" height="1" fill="#d96298"/>
+    <rect x="58" y="3" width="3" height="2" fill="#ebd0be"/>
+    <rect x="60" y="3" width="1" height="1" fill="#b864a8"/>
+    <rect x="57" y="5" width="5" height="4" fill="#e3e8f0"/>
+    <rect x="58" y="7" width="3" height="3" fill="#22202b"/>
+    <rect x="59" y="10" width="2" height="6" fill="#22202b"/>
+    <!-- David -->
+    <rect x="70" y="0" width="5" height="3" fill="#2b2733"/>
+    <rect x="71" y="3" width="4" height="2" fill="#e0b592"/>
+    <rect x="74" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="69" y="5" width="6" height="5" fill="#e8c838"/>
+    <rect x="70" y="5" width="1" height="2" fill="#56b868"/>
+    <rect x="70" y="10" width="4" height="2" fill="#282a36"/>
+    <rect x="71" y="12" width="2" height="3" fill="#282a36"/>
+    <rect x="71" y="15" width="2" height="1" fill="#c94444"/>
+  </g>
+</svg>

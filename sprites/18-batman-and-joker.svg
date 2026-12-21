@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64" viewBox="0 0 30 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.46s steps(1, end) infinite; }
+    .f2 { animation: s2 0.46s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- The Dark Knight: Joker & Batman -->
+  <g class="f1">
+    <!-- Joker -->
+    <rect x="4" y="1" width="5" height="2" fill="#529954"/>
+    <rect x="3" y="2" width="2" height="3" fill="#529954"/>
+    <rect x="5" y="3" width="4" height="3" fill="#e8e4dc"/>
+    <rect x="8" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="7" y="5" width="2" height="1" fill="#c43b3b"/>
+    <rect x="4" y="6" width="6" height="7" fill="#6b4494"/>
+    <rect x="6" y="6" width="2" height="4" fill="#4a7a56"/>
+    <rect x="4" y="13" width="2" height="3" fill="#3a2c4f"/>
+    <rect x="8" y="13" width="2" height="3" fill="#3a2c4f"/>
+    <!-- Batman -->
+    <rect x="20" y="0" width="1" height="2" fill="#23222b"/>
+    <rect x="23" y="0" width="1" height="2" fill="#23222b"/>
+    <rect x="20" y="2" width="4" height="3" fill="#23222b"/>
+    <rect x="22" y="4" width="2" height="1" fill="#dfb793"/>
+    <rect x="23" y="3" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="17" y="5" width="3" height="9" fill="#1a1921"/>
+    <rect x="19" y="5" width="6" height="6" fill="#2c2b36"/>
+    <rect x="20" y="6" width="4" height="2" fill="#383745"/>
+    <rect x="19" y="10" width="6" height="1" fill="#c99846"/>
+    <rect x="20" y="11" width="4" height="2" fill="#23222b"/>
+    <rect x="19" y="13" width="2" height="3" fill="#23222b"/>
+    <rect x="23" y="13" width="2" height="3" fill="#23222b"/>
+  </g>
+  <g class="f2">
+    <!-- Joker -->
+    <rect x="4" y="0" width="5" height="2" fill="#529954"/>
+    <rect x="3" y="1" width="2" height="3" fill="#529954"/>
+    <rect x="5" y="2" width="4" height="3" fill="#e8e4dc"/>
+    <rect x="8" y="2" width="1" height="1" fill="#1b1820"/>
+    <rect x="7" y="4" width="2" height="1" fill="#c43b3b"/>
+    <rect x="4" y="5" width="6" height="7" fill="#6b4494"/>
+    <rect x="6" y="5" width="2" height="4" fill="#4a7a56"/>
+    <rect x="6" y="12" width="2" height="4" fill="#3a2c4f"/>
+    <!-- Batman -->
+    <rect x="20" y="1" width="1" height="2" fill="#23222b"/>
+    <rect x="23" y="1" width="1" height="2" fill="#23222b"/>
+    <rect x="20" y="3" width="4" height="3" fill="#23222b"/>
+    <rect x="22" y="5" width="2" height="1" fill="#dfb793"/>
+    <rect x="23" y="4" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="16" y="6" width="4" height="8" fill="#1a1921"/>
+    <rect x="19" y="6" width="6" height="5" fill="#2c2b36"/>
+    <rect x="20" y="7" width="4" height="2" fill="#383745"/>
+    <rect x="19" y="10" width="6" height="1" fill="#c99846"/>
+    <rect x="21" y="11" width="2" height="5" fill="#23222b"/>
+  </g>
+</svg>

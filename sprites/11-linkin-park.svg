@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 80 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.44s steps(1, end) infinite; }
+    .f2 { animation: s2 0.44s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- Linkin Park: Colin, Joe, Phoenix, Brad, Mike, Emily -->
+  <g class="f1">
+    <!-- Colin -->
+    <rect x="3" y="2" width="4" height="2" fill="#3a2f2a"/>
+    <rect x="3" y="4" width="4" height="2" fill="#e3be9f"/>
+    <rect x="6" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="2" y="6" width="6" height="5" fill="#2b2a33"/>
+    <rect x="8" y="7" width="2" height="1" fill="#c9a875"/>
+    <rect x="3" y="11" width="4" height="2" fill="#24232c"/>
+    <rect x="2" y="13" width="2" height="3" fill="#24232c"/>
+    <rect x="6" y="13" width="2" height="3" fill="#24232c"/>
+    <!-- Joe Hahn -->
+    <rect x="16" y="2" width="5" height="2" fill="#2b2c36"/>
+    <rect x="16" y="4" width="4" height="2" fill="#dfc0a1"/>
+    <rect x="18" y="4" width="2" height="1" fill="#1b1820"/>
+    <rect x="15" y="6" width="6" height="5" fill="#373945"/>
+    <rect x="16" y="11" width="4" height="2" fill="#23242d"/>
+    <rect x="15" y="13" width="2" height="3" fill="#23242d"/>
+    <rect x="19" y="13" width="2" height="3" fill="#23242d"/>
+    <!-- Phoenix -->
+    <rect x="29" y="2" width="4" height="2" fill="#524034"/>
+    <rect x="29" y="4" width="4" height="2" fill="#e3be9f"/>
+    <rect x="32" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="28" y="6" width="6" height="5" fill="#302e38"/>
+    <rect x="32" y="7" width="4" height="1" fill="#8c5838"/>
+    <rect x="29" y="11" width="4" height="2" fill="#282a33"/>
+    <rect x="28" y="13" width="2" height="3" fill="#282a33"/>
+    <rect x="32" y="13" width="2" height="3" fill="#282a33"/>
+    <!-- Brad (headphones) -->
+    <rect x="41" y="1" width="6" height="3" fill="#3d2e26"/>
+    <rect x="42" y="4" width="4" height="2" fill="#e3be9f"/>
+    <rect x="42" y="3" width="1" height="2" fill="#9ea7b3"/>
+    <rect x="45" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="41" y="6" width="6" height="5" fill="#2b2933"/>
+    <rect x="42" y="11" width="4" height="2" fill="#25242d"/>
+    <rect x="41" y="13" width="2" height="3" fill="#25242d"/>
+    <rect x="45" y="13" width="2" height="3" fill="#25242d"/>
+    <!-- Mike Shinoda -->
+    <rect x="55" y="2" width="4" height="2" fill="#26242d"/>
+    <rect x="55" y="4" width="4" height="2" fill="#e0ba9b"/>
+    <rect x="58" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="54" y="6" width="6" height="5" fill="#323542"/>
+    <rect x="56" y="7" width="2" height="2" fill="#d4894a"/>
+    <rect x="55" y="11" width="4" height="2" fill="#22232b"/>
+    <rect x="54" y="13" width="2" height="3" fill="#22232b"/>
+    <rect x="58" y="13" width="2" height="3" fill="#22232b"/>
+    <!-- Emily Armstrong -->
+    <rect x="68" y="2" width="5" height="2" fill="#e0c670"/>
+    <rect x="67" y="3" width="2" height="4" fill="#e0c670"/>
+    <rect x="69" y="4" width="4" height="2" fill="#ebd0be"/>
+    <rect x="72" y="4" width="1" height="1" fill="#1b1820"/>
+    <rect x="68" y="6" width="6" height="5" fill="#26232e"/>
+    <rect x="70" y="6" width="2" height="3" fill="#7a4673"/>
+    <rect x="74" y="7" width="2" height="1" fill="#9ea7b3"/>
+    <rect x="69" y="11" width="4" height="2" fill="#212029"/>
+    <rect x="68" y="13" width="2" height="3" fill="#212029"/>
+    <rect x="72" y="13" width="2" height="3" fill="#212029"/>
+  </g>
+  <g class="f2">
+    <!-- Colin -->
+    <rect x="3" y="1" width="4" height="2" fill="#3a2f2a"/>
+    <rect x="3" y="3" width="4" height="2" fill="#e3be9f"/>
+    <rect x="6" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="2" y="5" width="6" height="5" fill="#2b2a33"/>
+    <rect x="8" y="6" width="2" height="1" fill="#c9a875"/>
+    <rect x="3" y="10" width="4" height="2" fill="#24232c"/>
+    <rect x="4" y="12" width="2" height="4" fill="#24232c"/>
+    <!-- Joe Hahn -->
+    <rect x="16" y="1" width="5" height="2" fill="#2b2c36"/>
+    <rect x="16" y="3" width="4" height="2" fill="#dfc0a1"/>
+    <rect x="18" y="3" width="2" height="1" fill="#1b1820"/>
+    <rect x="15" y="5" width="6" height="5" fill="#373945"/>
+    <rect x="16" y="10" width="4" height="2" fill="#23242d"/>
+    <rect x="17" y="12" width="2" height="4" fill="#23242d"/>
+    <!-- Phoenix -->
+    <rect x="29" y="1" width="4" height="2" fill="#524034"/>
+    <rect x="29" y="3" width="4" height="2" fill="#e3be9f"/>
+    <rect x="32" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="28" y="5" width="6" height="5" fill="#302e38"/>
+    <rect x="32" y="6" width="4" height="1" fill="#8c5838"/>
+    <rect x="29" y="10" width="4" height="2" fill="#282a33"/>
+    <rect x="30" y="12" width="2" height="4" fill="#282a33"/>
+    <!-- Brad -->
+    <rect x="41" y="0" width="6" height="3" fill="#3d2e26"/>
+    <rect x="42" y="3" width="4" height="2" fill="#e3be9f"/>
+    <rect x="42" y="2" width="1" height="2" fill="#9ea7b3"/>
+    <rect x="45" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="41" y="5" width="6" height="5" fill="#2b2933"/>
+    <rect x="42" y="10" width="4" height="2" fill="#25242d"/>
+    <rect x="43" y="12" width="2" height="4" fill="#25242d"/>
+    <!-- Mike Shinoda -->
+    <rect x="55" y="1" width="4" height="2" fill="#26242d"/>
+    <rect x="55" y="3" width="4" height="2" fill="#e0ba9b"/>
+    <rect x="58" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="54" y="5" width="6" height="5" fill="#323542"/>
+    <rect x="56" y="6" width="2" height="2" fill="#d4894a"/>
+    <rect x="55" y="10" width="4" height="2" fill="#22232b"/>
+    <rect x="56" y="12" width="2" height="4" fill="#22232b"/>
+    <!-- Emily Armstrong -->
+    <rect x="68" y="1" width="5" height="2" fill="#e0c670"/>
+    <rect x="67" y="2" width="2" height="4" fill="#e0c670"/>
+    <rect x="69" y="3" width="4" height="2" fill="#ebd0be"/>
+    <rect x="72" y="3" width="1" height="1" fill="#1b1820"/>
+    <rect x="68" y="5" width="6" height="5" fill="#26232e"/>
+    <rect x="70" y="5" width="2" height="3" fill="#7a4673"/>
+    <rect x="74" y="6" width="2" height="1" fill="#9ea7b3"/>
+    <rect x="69" y="10" width="4" height="2" fill="#212029"/>
+    <rect x="70" y="12" width="2" height="4" fill="#212029"/>
+  </g>
+</svg>

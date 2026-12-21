@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64" viewBox="0 0 24 16" shape-rendering="crispEdges">
+  <style>
+    .f1 { animation: s1 0.44s steps(1, end) infinite; }
+    .f2 { animation: s2 0.44s steps(1, end) infinite; opacity: 0; }
+    @keyframes s1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .f1 { animation: none; opacity: 1; }
+      .f2 { animation: none; opacity: 0; }
+    }
+  </style>
+  <!-- Acrid (Risk of Rain Returns) -->
+  <g class="f1">
+    <!-- Tail -->
+    <rect x="1" y="9" width="3" height="2" fill="#7d4fa3"/>
+    <rect x="4" y="8" width="2" height="3" fill="#7d4fa3"/>
+    <!-- Toxic dorsal spines -->
+    <rect x="6" y="4" width="2" height="2" fill="#6ce856"/>
+    <rect x="9" y="3" width="2" height="2" fill="#6ce856"/>
+    <rect x="12" y="4" width="2" height="2" fill="#6ce856"/>
+    <!-- Hunched purple body -->
+    <rect x="6" y="6" width="10" height="6" fill="#7d4fa3"/>
+    <rect x="7" y="10" width="7" height="2" fill="#5c367d"/>
+    <!-- Head & glowing acid jaw -->
+    <rect x="15" y="5" width="6" height="5" fill="#7d4fa3"/>
+    <rect x="18" y="6" width="2" height="1" fill="#a3ff7a"/>
+    <rect x="17" y="9" width="5" height="2" fill="#6ce856"/>
+    <rect x="19" y="8" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="21" y="8" width="1" height="1" fill="#e6dfd3"/>
+    <!-- Hind & front legs + shackles -->
+    <rect x="5" y="12" width="3" height="4" fill="#5c367d"/>
+    <rect x="14" y="11" width="3" height="5" fill="#7d4fa3"/>
+    <rect x="14" y="13" width="3" height="1" fill="#9ea7b3"/>
+    <rect x="17" y="15" width="1" height="1" fill="#6ce856"/>
+  </g>
+  <g class="f2">
+    <!-- Tail swish -->
+    <rect x="1" y="7" width="3" height="2" fill="#7d4fa3"/>
+    <rect x="4" y="7" width="2" height="3" fill="#7d4fa3"/>
+    <!-- Toxic dorsal spines -->
+    <rect x="6" y="3" width="2" height="2" fill="#6ce856"/>
+    <rect x="9" y="2" width="2" height="2" fill="#6ce856"/>
+    <rect x="12" y="3" width="2" height="2" fill="#6ce856"/>
+    <!-- Hunched purple body -->
+    <rect x="6" y="5" width="10" height="6" fill="#7d4fa3"/>
+    <rect x="7" y="9" width="7" height="2" fill="#5c367d"/>
+    <!-- Head & acid jaw -->
+    <rect x="15" y="4" width="6" height="5" fill="#7d4fa3"/>
+    <rect x="18" y="5" width="2" height="1" fill="#a3ff7a"/>
+    <rect x="17" y="8" width="5" height="2" fill="#6ce856"/>
+    <rect x="19" y="7" width="1" height="1" fill="#e6dfd3"/>
+    <rect x="21" y="7" width="1" height="1" fill="#e6dfd3"/>
+    <!-- Loping legs + shackles -->
+    <rect x="7" y="11" width="3" height="5" fill="#5c367d"/>
+    <rect x="12" y="11" width="3" height="5" fill="#7d4fa3"/>
+    <rect x="12" y="13" width="3" height="1" fill="#9ea7b3"/>
+    <rect x="19" y="11" width="1" height="1" fill="#6ce856"/>
+  </g>
+</svg>

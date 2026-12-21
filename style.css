@@ -20,6 +20,7 @@
   --orange: #d4894a;
 
   --font: 'OpenDyslexic', sans-serif;
+  --sprite-track: 4rem;
 }
 
 * {
@@ -40,7 +41,7 @@ body {
   font-family: var(--font);
   font-size: 0.92rem;
   line-height: 1.85;
-  padding: 2.25rem 1rem 3.5rem;
+  padding: 2.25rem 1rem var(--sprite-track);
 }
 
 /* Minimal Dark Book Folio */
@@ -48,6 +49,8 @@ body {
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
   background-color: var(--paper);
   border: 1px solid var(--rule-strong);
   outline: 1px solid var(--rule);
@@ -449,4 +452,39 @@ footer {
   text-align: center;
   font-size: 0.76rem;
   color: var(--ink-muted);
+}
+
+/* Bottom-Edge Walking Pixel-Art Sprite Track */
+.sprite-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sprite-track);
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sprite-walker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+.sprite-walker img {
+  display: block;
+  height: 100%;
+  width: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-track {
+    display: none;
+  }
 }
