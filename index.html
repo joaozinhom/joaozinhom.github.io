@@ -4,228 +4,156 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>joaozinho.dev</title>
-  <style>
-    :root {
-      --bg: #0d0f12;
-      --surface: #151921;
-      --surface-hover: #1d232f;
-      --border: #262e3d;
-      --text: #eef1f6;
-      --muted: #93a0b4;
-      --accent: #f7931a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem 1rem;
-      background: radial-gradient(circle at top, #181e29 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      line-height: 1.5;
-    }
-
-    main {
-      width: 100%;
-      max-width: 460px;
-      text-align: center;
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      margin-bottom: 1rem;
-      object-fit: cover;
-    }
-
-    h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .link-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .link-tag {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .crypto-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: left;
-      padding: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 1.25rem;
-    }
-
-    .copy-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font: inherit;
-      font-size: 0.8rem;
-      text-align: left;
-      cursor: pointer;
-      padding: 0.35rem 0.25rem;
-      border-radius: 6px;
-      width: 100%;
-    }
-
-    .copy-row:hover {
-      background: var(--surface-hover);
-    }
-
-    .copy-label {
-      color: var(--accent);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .copy-val {
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .copy-hint {
-      color: var(--muted);
-      font-size: 0.72rem;
-      flex-shrink: 0;
-    }
-
-    footer {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <img
-      class="avatar"
-      src="https://avatars.githubusercontent.com/u/105161249?v=4"
-      alt="joaozinho avatar"
-    >
-    <h1>hello there im joaozinho the bald rabbit</h1>
-    <p class="subtitle">Bitcoin • Python • Rust • Nix • C</p>
+  <div class="book">
+    <header class="running-header">
+      <a class="site-title" href="index.html">
+        <!-- Pixel-art book icon -->
+        <svg class="pixel-icon" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#9b84c4"/>
+          <rect x="3" y="3" width="10" height="10" fill="#d4894a"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e6dfd3"/>
+          <rect x="7" y="4" width="2" height="8" fill="#2b2834"/>
+          <rect x="10" y="10" width="2" height="5" fill="#6fa37b"/>
+        </svg>
+        <span>joaozinho.dev</span>
+      </a>
+      <nav class="nav" aria-label="Chapters">
+        <a class="active" href="index.html">Profile</a>
+        <a href="links/index.html">Linktree</a>
+        <a href="interests/index.html">Interests</a>
+        <a href="notes/index.html">Notes</a>
+      </nav>
+    </header>
 
-    <nav class="links" aria-label="Links">
-      <a class="link-btn" href="https://github.com/joaozinhom" target="_blank" rel="noopener noreferrer">
-        <span>GitHub</span>
-        <span class="link-tag">@joaozinhom</span>
-      </a>
-      <a class="link-btn" href="https://primal.net/p/nprofile1qqs0xwjg3fwjrqm3anxlgq0t48wg8n9zp8007ryl034nckyljdaktmqm4mmyv" target="_blank" rel="noopener noreferrer">
-        <span>Nostr (Primal)</span>
-        <span class="link-tag">primal.net</span>
-      </a>
-      <a class="link-btn" href="mailto:joaomcr@proton.me">
-        <span>Email</span>
-        <span class="link-tag">joaomcr@proton.me</span>
-      </a>
-      <a class="link-btn" href="https://monkeytype.com/profile/joaozinho" target="_blank" rel="noopener noreferrer">
-        <span>Monkeytype</span>
-        <span class="link-tag">@joaozinho</span>
-      </a>
-      <a class="link-btn" href="https://www.codewars.com/users/j-moreno-c-r" target="_blank" rel="noopener noreferrer">
-        <span>Codewars</span>
-        <span class="link-tag">joaozinhom</span>
-      </a>
-      <a class="link-btn" href="https://open.spotify.com/user/5ie8iv1ph4zkt0hm0jfnqxh8q?si=e754b2185aec4e14" target="_blank" rel="noopener noreferrer">
-        <span>Spotify</span>
-        <span class="link-tag">profile</span>
-      </a>
-    </nav>
+    <main>
+      <section class="intro">
+        <img
+          class="avatar"
+          src="https://avatars.githubusercontent.com/u/105161249?v=4"
+          alt="Joaozinho"
+        >
+        <span class="kicker">Character Sheet</span>
+        <h1>Hello there, I'm Joaozinho</h1>
+        <p class="bio">
+          Junior cypherpunk, fast reader, and curious tinkerer — lover of cryptography,
+          free software, Linux, and Nix, and a cadet at 42 School SP. Building open tools
+          in cyberspace.
+        </p>
+        <p class="skills">
+          Bitcoin<span>·</span>Python<span>·</span>Rust<span>·</span>Nix<span>·</span>C
+        </p>
+      </section>
 
-    <section class="crypto-box" aria-label="Crypto and Keys">
-      <button class="copy-row" type="button" data-copy="joaozinho@zbd.gg">
-        <span class="copy-label">⚡ LN</span>
-        <span class="copy-val">joaozinho@zbd.gg</span>
-        <span class="copy-hint">copy</span>
-      </button>
-      <button class="copy-row" type="button" data-copy="npub17vay3zjayxphrmxd7sq7h2wus0x2yzw7luxf7lrt83vflymmvhkq4yc8k2">
-        <span class="copy-label">🦩 npub</span>
-        <span class="copy-val">npub17vay3zjayxphrmxd7sq7h2wus0x2yzw7luxf7lrt83vflymmvhkq4yc8k2</span>
-        <span class="copy-hint">copy</span>
-      </button>
-      <button class="copy-row" type="button" data-copy="39163CE12ADCDC208095959B2FDC1C998EC79D5D">
-        <span class="copy-label">🔑 PGP</span>
-        <span class="copy-val">39163CE12ADCDC208095959B2FDC1C998EC79D5D</span>
-        <span class="copy-hint">copy</span>
-      </button>
-    </section>
+      <div class="divider" aria-hidden="true">✦</div>
+
+      <section class="callout" aria-label="Current work">
+        <div class="callout-label">
+          <!-- Pixel-art lantern icon -->
+          <svg class="pixel-icon" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="1" width="4" height="1" fill="#9b84c4"/>
+            <rect x="5" y="2" width="6" height="2" fill="#847c72"/>
+            <rect x="4" y="4" width="1" height="8" fill="#847c72"/>
+            <rect x="11" y="4" width="1" height="8" fill="#847c72"/>
+            <rect x="6" y="6" width="4" height="5" fill="#d4894a"/>
+            <rect x="7" y="7" width="2" height="3" fill="#e6dfd3"/>
+            <rect x="4" y="12" width="8" height="2" fill="#847c72"/>
+          </svg>
+          <span>Current Work · OpenSats Grantee</span>
+        </div>
+        <h2>Working on Krux</h2>
+        <p>
+          Supported as an <strong>OpenSats grantee</strong>, I contribute to
+          <strong>Krux</strong> — an open-source, air-gapped Bitcoin signing firmware
+          and companion tooling built to make verifiable self-custody accessible on
+          inexpensive off-the-shelf hardware.
+        </p>
+        <div class="text-links">
+          <a href="https://selfcustody.github.io/krux/" target="_blank" rel="noopener noreferrer">Krux Docs ↗</a>
+          <a href="https://github.com/selfcustody/krux" target="_blank" rel="noopener noreferrer">selfcustody/krux ↗</a>
+          <a class="green-link" href="https://opensats.org/" target="_blank" rel="noopener noreferrer">OpenSats ↗</a>
+        </div>
+      </section>
+
+      <section aria-label="Contents">
+        <h2 class="section-title">Contents</h2>
+
+        <div class="toc">
+          <a class="toc-row" href="links/index.html">
+            <!-- Pixel-art key icon -->
+            <svg class="pixel-icon" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="5" width="5" height="1" fill="#9b84c4"/>
+              <rect x="2" y="10" width="5" height="1" fill="#9b84c4"/>
+              <rect x="1" y="6" width="1" height="4" fill="#9b84c4"/>
+              <rect x="7" y="6" width="1" height="4" fill="#9b84c4"/>
+              <rect x="8" y="7" width="7" height="2" fill="#d4894a"/>
+              <rect x="11" y="9" width="1" height="2" fill="#d4894a"/>
+              <rect x="14" y="9" width="1" height="3" fill="#d4894a"/>
+            </svg>
+            <div class="toc-main">
+              <div class="toc-heading">
+                <span class="roman purple">I.</span>
+                <span>Linktree</span>
+              </div>
+              <div class="toc-desc">GitHub, Nostr, email, socials, Lightning address, and PGP key.</div>
+            </div>
+            <span class="toc-arrow">→</span>
+          </a>
+
+          <a class="toc-row" href="interests/index.html">
+            <!-- Pixel-art compass icon -->
+            <svg class="pixel-icon" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="5" y="2" width="6" height="1" fill="#6fa37b"/>
+              <rect x="5" y="13" width="6" height="1" fill="#6fa37b"/>
+              <rect x="2" y="5" width="1" height="6" fill="#6fa37b"/>
+              <rect x="13" y="5" width="1" height="6" fill="#6fa37b"/>
+              <rect x="3" y="3" width="2" height="2" fill="#6fa37b"/>
+              <rect x="11" y="3" width="2" height="2" fill="#6fa37b"/>
+              <rect x="3" y="11" width="2" height="2" fill="#6fa37b"/>
+              <rect x="11" y="11" width="2" height="2" fill="#6fa37b"/>
+              <rect x="7" y="4" width="2" height="4" fill="#d4894a"/>
+              <rect x="7" y="8" width="2" height="4" fill="#e6dfd3"/>
+            </svg>
+            <div class="toc-main">
+              <div class="toc-heading">
+                <span class="roman green">II.</span>
+                <span>Interests &amp; Hyperfocus</span>
+              </div>
+              <div class="toc-desc">Rabbit holes, obsessions, and curiosities — shelf being built.</div>
+            </div>
+            <span class="toc-arrow">→</span>
+          </a>
+
+          <a class="toc-row" href="notes/index.html">
+            <!-- Pixel-art scroll and quill icon -->
+            <svg class="pixel-icon" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="2" width="8" height="12" fill="#e6dfd3"/>
+              <rect x="4" y="4" width="4" height="1" fill="#9b84c4"/>
+              <rect x="4" y="6" width="5" height="1" fill="#9b84c4"/>
+              <rect x="4" y="8" width="3" height="1" fill="#9b84c4"/>
+              <rect x="12" y="2" width="2" height="2" fill="#d4894a"/>
+              <rect x="11" y="4" width="2" height="3" fill="#d4894a"/>
+              <rect x="10" y="7" width="2" height="3" fill="#d4894a"/>
+              <rect x="9" y="10" width="1" height="2" fill="#6fa37b"/>
+            </svg>
+            <div class="toc-main">
+              <div class="toc-heading">
+                <span class="roman orange">III.</span>
+                <span>Monologues &amp; Notes</span>
+              </div>
+              <div class="toc-desc">Blog posts, technical field notes, and late-night monologues.</div>
+            </div>
+            <span class="toc-arrow">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      <i>Nix user btw</i>
+      Nix user btw · joaozinho.dev
     </footer>
-  </main>
-
-  <script>
-    document.querySelectorAll('.copy-row').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const value = btn.dataset.copy;
-        const hint = btn.querySelector('.copy-hint');
-        try {
-          await navigator.clipboard.writeText(value);
-          hint.textContent = 'copied!';
-          setTimeout(() => { hint.textContent = 'copy'; }, 1500);
-        } catch {
-          hint.textContent = 'error';
-        }
-      });
-    });
-  </script>
+  </div>
 </body>
 </html>
