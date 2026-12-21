@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="333" height="57" viewBox="0 0 111 19" shape-rendering="crispEdges">
+  <!-- 7 Pixel-Art Monster Cans -->
+
+  <!-- 1. Original (Black & Green) -->
+  <g transform="translate(0, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Green Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#d8d8dc"/>
+    <rect x="4" y="1" width="2" height="1" fill="#bdbdc2"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9a9aa0"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e4e4e8"/>
+    <rect x="2" y="2" width="2" height="1" fill="#c8c8cd"/>
+    <rect x="4" y="2" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="5" y="2" width="2" height="1" fill="#5ce622"/>
+    <rect x="7" y="2" width="1" height="1" fill="#84848a"/>
+    <rect x="1" y="3" width="1" height="1" fill="#38383d"/>
+    <rect x="2" y="3" width="5" height="1" fill="#8e8e94"/>
+    <rect x="7" y="3" width="1" height="1" fill="#5a5a60"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#232326"/>
+    <rect x="2" y="4" width="5" height="1" fill="#2c2c30"/>
+    <rect x="2" y="17" width="5" height="1" fill="#1b1b1e"/>
+    <!-- Left Specular Highlight -->
+    <rect x="1" y="12" width="1" height="4" fill="#a2a2a8"/>
+    <!-- Green Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#5ce622"/>
+    <rect x="2" y="6" width="6" height="1" fill="#5ce622"/>
+    <rect x="3" y="7" width="1" height="6" fill="#5ce622"/>
+    <rect x="5" y="7" width="1" height="7" fill="#5ce622"/>
+    <rect x="7" y="7" width="1" height="5" fill="#5ce622"/>
+    <!-- Bottom Band & Accents -->
+    <rect x="7" y="14" width="1" height="1" fill="#68686e"/>
+    <rect x="3" y="15" width="4" height="1" fill="#9a9aa0"/>
+    <rect x="7" y="15" width="1" height="1" fill="#84848a"/>
+    <rect x="4" y="16" width="1" height="1" fill="#5ce622"/>
+    <rect x="6" y="16" width="1" height="1" fill="#5ce622"/>
+  </g>
+
+  <!-- 2. Zero Ultra (White) -->
+  <g transform="translate(17, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Dark Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#e2e2e6"/>
+    <rect x="4" y="1" width="2" height="1" fill="#c6c6cc"/>
+    <rect x="6" y="1" width="1" height="1" fill="#a2a2a8"/>
+    <rect x="1" y="2" width="1" height="1" fill="#ececf0"/>
+    <rect x="2" y="2" width="2" height="1" fill="#d0d0d6"/>
+    <rect x="4" y="2" width="1" height="1" fill="#a8a8ae"/>
+    <rect x="5" y="2" width="2" height="1" fill="#4e4e54"/>
+    <rect x="7" y="2" width="1" height="1" fill="#8e8e94"/>
+    <rect x="1" y="3" width="1" height="1" fill="#a8a8ae"/>
+    <rect x="2" y="3" width="5" height="1" fill="#c8c8ce"/>
+    <rect x="7" y="3" width="1" height="1" fill="#929298"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#f5f5f7"/>
+    <rect x="2" y="17" width="5" height="1" fill="#e8e8ec"/>
+    <!-- Left Vertical Shade -->
+    <rect x="1" y="12" width="1" height="4" fill="#c8c8ce"/>
+    <!-- Silver-Grey Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#c0c0c6"/>
+    <rect x="2" y="6" width="6" height="1" fill="#c0c0c6"/>
+    <rect x="3" y="7" width="1" height="6" fill="#c0c0c6"/>
+    <rect x="5" y="7" width="1" height="7" fill="#c0c0c6"/>
+    <rect x="7" y="7" width="1" height="5" fill="#c0c0c6"/>
+    <!-- Bottom Band & Light-Blue Accents -->
+    <rect x="3" y="15" width="3" height="1" fill="#d8d8de"/>
+    <rect x="6" y="15" width="2" height="1" fill="#2c2c32"/>
+    <rect x="7" y="14" width="1" height="1" fill="#96969c"/>
+    <rect x="4" y="16" width="1" height="1" fill="#6ac4ff"/>
+    <rect x="6" y="16" width="1" height="1" fill="#6ac4ff"/>
+  </g>
+
+  <!-- 3. Lo-Carb / Absolute Zero (Black & Blue) -->
+  <g transform="translate(34, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Blue Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#d8d8dc"/>
+    <rect x="4" y="1" width="2" height="1" fill="#bdbdc2"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9a9aa0"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e4e4e8"/>
+    <rect x="2" y="2" width="2" height="1" fill="#c8c8cd"/>
+    <rect x="4" y="2" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="5" y="2" width="2" height="1" fill="#66c2ff"/>
+    <rect x="7" y="2" width="1" height="1" fill="#84848a"/>
+    <rect x="1" y="3" width="1" height="1" fill="#38383d"/>
+    <rect x="2" y="3" width="5" height="1" fill="#8e8e94"/>
+    <rect x="7" y="3" width="1" height="1" fill="#5a5a60"/>
+    <!-- Body + Metallic Blue Backdrop Behind Claw -->
+    <rect x="1" y="4" width="7" height="13" fill="#232326"/>
+    <rect x="2" y="5" width="6" height="9" fill="#3b5a73"/>
+    <rect x="2" y="17" width="5" height="1" fill="#1b1b1e"/>
+    <!-- Left Specular Highlight -->
+    <rect x="1" y="12" width="1" height="4" fill="#a2a2a8"/>
+    <!-- Sky-Blue Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#6cc8ff"/>
+    <rect x="2" y="6" width="6" height="1" fill="#6cc8ff"/>
+    <rect x="3" y="7" width="1" height="6" fill="#6cc8ff"/>
+    <rect x="5" y="7" width="1" height="7" fill="#6cc8ff"/>
+    <rect x="7" y="7" width="1" height="5" fill="#6cc8ff"/>
+    <!-- Bottom Band & Blue Accents -->
+    <rect x="3" y="15" width="4" height="1" fill="#8eb4cc"/>
+    <rect x="7" y="15" width="1" height="1" fill="#5a8fb0"/>
+    <rect x="4" y="16" width="1" height="1" fill="#6cc8ff"/>
+    <rect x="6" y="16" width="1" height="1" fill="#6cc8ff"/>
+  </g>
+
+  <!-- 4. Ultra Sunrise (Orange) -->
+  <g transform="translate(51, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Orange Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#dcdce0"/>
+    <rect x="4" y="1" width="2" height="1" fill="#c2c2c8"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e6e6ea"/>
+    <rect x="2" y="2" width="2" height="1" fill="#ccccd2"/>
+    <rect x="4" y="2" width="1" height="1" fill="#a2a2a8"/>
+    <rect x="5" y="2" width="2" height="1" fill="#ff7a18"/>
+    <rect x="7" y="2" width="1" height="1" fill="#88888e"/>
+    <rect x="1" y="3" width="1" height="1" fill="#909096"/>
+    <rect x="2" y="3" width="5" height="1" fill="#bebec4"/>
+    <rect x="7" y="3" width="1" height="1" fill="#7c7c82"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#ff7816"/>
+    <rect x="2" y="17" width="5" height="1" fill="#e0600e"/>
+    <!-- Left Vertical Shade -->
+    <rect x="1" y="12" width="1" height="4" fill="#c44e0a"/>
+    <!-- Peach Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#ffba75"/>
+    <rect x="2" y="6" width="6" height="1" fill="#ffba75"/>
+    <rect x="3" y="7" width="1" height="6" fill="#ffba75"/>
+    <rect x="5" y="7" width="1" height="7" fill="#ffba75"/>
+    <rect x="7" y="7" width="1" height="5" fill="#ffba75"/>
+    <!-- Bottom Band & Accents -->
+    <rect x="3" y="15" width="4" height="1" fill="#f0f0f2"/>
+    <rect x="7" y="15" width="1" height="1" fill="#cc5208"/>
+    <rect x="4" y="16" width="1" height="1" fill="#cc5208"/>
+    <rect x="6" y="16" width="1" height="1" fill="#cc5208"/>
+  </g>
+
+  <!-- 5. Assault / Red (Black & Red) -->
+  <g transform="translate(68, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Red Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#d8d8dc"/>
+    <rect x="4" y="1" width="2" height="1" fill="#bdbdc2"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9a9aa0"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e4e4e8"/>
+    <rect x="2" y="2" width="2" height="1" fill="#c8c8cd"/>
+    <rect x="4" y="2" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="5" y="2" width="2" height="1" fill="#e61a1a"/>
+    <rect x="7" y="2" width="1" height="1" fill="#84848a"/>
+    <rect x="1" y="3" width="1" height="1" fill="#38383d"/>
+    <rect x="2" y="3" width="5" height="1" fill="#8e8e94"/>
+    <rect x="7" y="3" width="1" height="1" fill="#5a5a60"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#232326"/>
+    <rect x="2" y="4" width="5" height="1" fill="#2c2c30"/>
+    <rect x="2" y="17" width="5" height="1" fill="#1b1b1e"/>
+    <!-- Left Specular Highlight -->
+    <rect x="1" y="12" width="1" height="4" fill="#9a9aa0"/>
+    <!-- Crimson Red Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#b81414"/>
+    <rect x="2" y="6" width="6" height="1" fill="#b81414"/>
+    <rect x="3" y="7" width="1" height="6" fill="#b81414"/>
+    <rect x="5" y="7" width="1" height="7" fill="#b81414"/>
+    <rect x="7" y="7" width="1" height="5" fill="#b81414"/>
+    <!-- Bottom Band & Red Accents -->
+    <rect x="3" y="15" width="4" height="1" fill="#58585e"/>
+    <rect x="7" y="15" width="1" height="1" fill="#c41818"/>
+    <rect x="4" y="16" width="1" height="1" fill="#d41a1a"/>
+    <rect x="6" y="16" width="1" height="1" fill="#d41a1a"/>
+  </g>
+
+  <!-- 6. Ultra Rosa / Pipeline Punch (Pink) -->
+  <g transform="translate(85, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Pink Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#dcdce0"/>
+    <rect x="4" y="1" width="2" height="1" fill="#c2c2c8"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e6e6ea"/>
+    <rect x="2" y="2" width="2" height="1" fill="#ccccd2"/>
+    <rect x="4" y="2" width="1" height="1" fill="#a2a2a8"/>
+    <rect x="5" y="2" width="2" height="1" fill="#ff94d4"/>
+    <rect x="7" y="2" width="1" height="1" fill="#88888e"/>
+    <rect x="1" y="3" width="1" height="1" fill="#96969c"/>
+    <rect x="2" y="3" width="5" height="1" fill="#c2c2c8"/>
+    <rect x="7" y="3" width="1" height="1" fill="#808086"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#ff94d4"/>
+    <rect x="2" y="17" width="5" height="1" fill="#e678bc"/>
+    <!-- Left Vertical Shade -->
+    <rect x="1" y="12" width="1" height="4" fill="#c8589c"/>
+    <!-- Pale Blush Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#ffe6f5"/>
+    <rect x="2" y="6" width="6" height="1" fill="#ffe6f5"/>
+    <rect x="3" y="7" width="1" height="6" fill="#ffe6f5"/>
+    <rect x="5" y="7" width="1" height="7" fill="#ffe6f5"/>
+    <rect x="7" y="7" width="1" height="5" fill="#ffe6f5"/>
+    <!-- Bottom Band & Accents -->
+    <rect x="3" y="15" width="4" height="1" fill="#fff0f8"/>
+    <rect x="7" y="15" width="1" height="1" fill="#d964aa"/>
+    <rect x="4" y="16" width="1" height="1" fill="#e062ae"/>
+    <rect x="6" y="16" width="1" height="1" fill="#e062ae"/>
+  </g>
+
+  <!-- 7. Ultra Paradise (Lime Green) -->
+  <g transform="translate(102, 0)">
+    <!-- Outline -->
+    <rect x="2" y="0" width="5" height="1" fill="#000000"/>
+    <rect x="1" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="1" width="1" height="1" fill="#000000"/>
+    <rect x="0" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="8" y="2" width="1" height="15" fill="#000000"/>
+    <rect x="1" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="7" y="17" width="1" height="1" fill="#000000"/>
+    <rect x="2" y="18" width="5" height="1" fill="#000000"/>
+    <!-- Silver Lid & Lime Tab -->
+    <rect x="2" y="1" width="2" height="1" fill="#dcdce0"/>
+    <rect x="4" y="1" width="2" height="1" fill="#c2c2c8"/>
+    <rect x="6" y="1" width="1" height="1" fill="#9e9ea4"/>
+    <rect x="1" y="2" width="1" height="1" fill="#e6e6ea"/>
+    <rect x="2" y="2" width="2" height="1" fill="#ccccd2"/>
+    <rect x="4" y="2" width="1" height="1" fill="#a2a2a8"/>
+    <rect x="5" y="2" width="2" height="1" fill="#6ee82c"/>
+    <rect x="7" y="2" width="1" height="1" fill="#88888e"/>
+    <rect x="1" y="3" width="1" height="1" fill="#909096"/>
+    <rect x="2" y="3" width="5" height="1" fill="#bebec4"/>
+    <rect x="7" y="3" width="1" height="1" fill="#7c7c82"/>
+    <!-- Body -->
+    <rect x="1" y="4" width="7" height="13" fill="#76f030"/>
+    <rect x="2" y="17" width="5" height="1" fill="#5cd120"/>
+    <!-- Left Vertical Shade -->
+    <rect x="1" y="12" width="1" height="4" fill="#43a818"/>
+    <!-- Pale Mint Claw Logo -->
+    <rect x="7" y="5" width="1" height="1" fill="#d8ffba"/>
+    <rect x="2" y="6" width="6" height="1" fill="#d8ffba"/>
+    <rect x="3" y="7" width="1" height="6" fill="#d8ffba"/>
+    <rect x="5" y="7" width="1" height="7" fill="#d8ffba"/>
+    <rect x="7" y="7" width="1" height="5" fill="#d8ffba"/>
+    <!-- Bottom Band & Accents -->
+    <rect x="3" y="15" width="4" height="1" fill="#3fa316"/>
+    <rect x="7" y="15" width="1" height="1" fill="#4ab81c"/>
+    <rect x="4" y="16" width="1" height="1" fill="#4ab81c"/>
+    <rect x="6" y="16" width="1" height="1" fill="#4ab81c"/>
+  </g>
+</svg>

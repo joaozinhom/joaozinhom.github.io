@@ -96,4 +96,12 @@ Guide for AI agents working on Joaozinho's personal website & blog (`https://joa
   20. `sprites/18-batman-and-joker.svg` — Batman & Joker (The Dark Knight)
   21. `sprites/19-helldiver.svg` — Helldiver (standard tactical armor & cape)
   22. `sprites/20-risk-of-rain-acrid.svg` — Acrid (Risk of Rain Returns)
-- **Next Step:** Wire `sprites.js` + CSS bottom-track container into `index.html`, `links/index.html`, and `interests/index.html` (excluding `notes/` and all blog post subpages).
+  23. `sprites/21-daft-punk.svg` — Daft Punk (Guy-Manuel & Thomas Bangalter)
+  24. `sprites/22-spider-man.svg` — Spider-Man
+  25. `sprites/23-marvin-hhgttg.svg` — Marvin the Paranoid Android (2005 film)
+  26. `sprites/24-httyd-hiccup-toothless.svg` — Hiccup & Toothless (How to Train Your Dragon)
+  27. `sprites/25-shrek.svg` — Shrek
+  28. `sprites/26-smoky-curtain.svg` — Curtain with smoke curling out from behind it
+  29. `sprites/27-smiling-friends.svg` — Smiling Friends (Pim & Charlie)
+  30. `sprites/monster-cans.svg` — 7 pixel-art Monster cans (fixed top-edge background sprite on non-reading pages)
+- **Wired Pages:** `sprites.js` (bottom track) and `.top-sprites` (`monster-cans.svg`) are active on `index.html`, `links/index.html`, and `interests/index.html`; `notes/` remains completely clean for reading.

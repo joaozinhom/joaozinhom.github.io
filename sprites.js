@@ -28,6 +28,13 @@
     '18-batman-and-joker.svg',
     '19-helldiver.svg',
     '20-risk-of-rain-acrid.svg',
+    '21-daft-punk.svg',
+    '22-spider-man.svg',
+    '23-marvin-hhgttg.svg',
+    '24-httyd-hiccup-toothless.svg',
+    '25-shrek.svg',
+    '26-smoky-curtain.svg',
+    '27-smiling-friends.svg',
   ];
 
   const SPEED_PX_PER_SEC = 55;

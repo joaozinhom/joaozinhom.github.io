@@ -21,6 +21,7 @@
 
   --font: 'OpenDyslexic', sans-serif;
   --sprite-track: 4rem;
+  --top-sprites: 3.75rem;
 }
 
 * {
@@ -41,7 +42,7 @@ body {
   font-family: var(--font);
   font-size: 0.92rem;
   line-height: 1.85;
-  padding: 2.25rem 1rem var(--sprite-track);
+  padding: calc(var(--top-sprites) + 0.5rem) 1rem var(--sprite-track);
 }
 
 /* Minimal Dark Book Folio */
@@ -452,6 +453,30 @@ footer {
   text-align: center;
   font-size: 0.76rem;
   color: var(--ink-muted);
+}
+
+/* Fixed Top-Edge Pixel-Art Sprites */
+.top-sprites {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top-sprites);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-sprites img {
+  display: block;
+  height: 3rem;
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.9;
 }
 
 /* Bottom-Edge Walking Pixel-Art Sprite Track */
