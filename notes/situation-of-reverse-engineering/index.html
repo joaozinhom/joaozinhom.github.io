@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Situation of Reverse Engineering — joaozinho.dev</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="book">
+    <header class="running-header">
+      <a class="site-title" href="../../index.html">
+        <svg class="pixel-icon" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#9b84c4"/>
+          <rect x="3" y="3" width="10" height="10" fill="#d4894a"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e6dfd3"/>
+          <rect x="7" y="4" width="2" height="8" fill="#2b2834"/>
+          <rect x="10" y="10" width="2" height="5" fill="#6fa37b"/>
+        </svg>
+        <span>joaozinho.dev</span>
+      </a>
+      <nav class="nav" aria-label="Chapters">
+        <a href="../../index.html">Profile</a>
+        <a href="../../links/index.html">Linktree</a>
+        <a href="../../interests/index.html">Interests</a>
+        <a class="active" href="../index.html">Notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="kicker">Chapter III · Note 001</span>
+        <h1>Situation of Reverse Engineering</h1>
+      </section>
+
+      <div class="divider" aria-hidden="true">✦</div>
+
+      <article class="prose">
+        <p>
+          I have a kind of annoying thesis about the hardware bubble, not annoying in the sense of uninteresting (at least in my view), but annoying because it is discouraging for people like me, who value owning their own hardware and, above all, running locally everything possible on the software side and as much open source and auditable code as possible. This desire to own your own software does not make sense to everyone. I have talked to many people who prefer convenience over freedom and control. I own a MacBook myself, but I will not give up my controlled environment at home, having a NixOS desktop, and besides that, even on my MacBook, I have a large part of my setup on open source alternatives and 90% of my apps managed by nix darwin, which are alternatives that I see as more open, liberating, and permissive for users.
+        </p>
+        <p>
+          But where am I going with this? Well, we are living through an LLM bubble, there is no denying it, at least in hardware, because a significant portion of the hardware that is missing from the market, contrary to what most people believe, is not going directly to inference and token generations for us, damn subscribers of such services paying absurd prices, but rather to training models that have not been released yet. I understand that, upon hitting an intelligence ceiling for current models (which, by all indications, is close), this surplus hardware becomes free to go toward inference and direct token generation (making subscriptions cheaper) and/or back to the market for us, poor aspirants trying to run models locally at less abusive GPU prices.
+        </p>
+        <p>
+          However, hear me out, here we get into the conspiracy theory, because if you are even minimally up to date with recent events in the security world, you know that a significant series of attacks was launched through LLM scans, including against closed source projects, doing a sort of reverse engineering using only the binary, going back to source code, discovering, and finally exploiting vulnerabilities. At least that is the narrative (I believe it, I know friends in the industry who suffered from this kind of attack).
+        </p>
+        <p>
+          What scares me is the attempt to defend against it, because some symptoms in the computer market frighten me quite a bit and strongly reinforce my thesis. First, historically we are seeing releases of computers with ridiculously weak hardware, like the MacBook Neo and the Snapdragon based ones with Windows. Besides that, some services, afraid of this kind of exposure, are announcing that soon they will be solely and exclusively cloud based webapps (which do not expose the binaries).
+        </p>
+        <p>
+          If you make a little effort, you can connect the dots that I believe I have connected: surplus hardware threatening to lower token prices, weaker laptops, cloud based everything, it points to a world where everything is a web app and, directly and indirectly, your laptop cannot run anything locally. I do not like this thesis/conspiracy theory, but it fits painfully well.
+        </p>
+        <p>
+          Anyway, here is a small note from my disturbed mind, I hope it was worth your time.
+        </p>
+      </article>
+
+      <a class="back-link" href="../index.html">← Return to Monologues &amp; Notes</a>
+    </main>
+
+    <footer>
+      Chapter III · Monologues &amp; Notes
+    </footer>
+  </div>
+</body>
+</html>
