@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Week Inside Hash-Based Signatures and SHRINCS — joaozinho.dev</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="book">
+    <header class="running-header">
+      <a class="site-title" href="../../index.html">
+        <svg class="pixel-icon" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#9b84c4"/>
+          <rect x="3" y="3" width="10" height="10" fill="#d4894a"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e6dfd3"/>
+          <rect x="7" y="4" width="2" height="8" fill="#2b2834"/>
+          <rect x="10" y="10" width="2" height="5" fill="#6fa37b"/>
+        </svg>
+        <span>joaozinho.dev</span>
+      </a>
+      <nav class="nav" aria-label="Chapters">
+        <a href="../../index.html">Profile</a>
+        <a href="../../links/index.html">Linktree</a>
+        <a href="../../interests/index.html">Interests</a>
+        <a class="active" href="../index.html">Notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="kicker">Chapter III · Note 002 · Cryptography · Field Notes</span>
+        <h1>A Week Inside Hash-Based Signatures and SHRINCS</h1>
+      </section>
+
+      <div class="divider" aria-hidden="true">✦</div>
+
+      <article class="prose">
+        <p>
+          I recently spent four days in a Vinteum deep dive with other Bitcoin developers trying to properly understand hash-based post-quantum signatures, with the end goal of being able to read and critique the SHRINCS draft BIP without just nodding along to other people's summaries. There were no slide decks. The format was collaborative reading: opening papers, RFCs, and specs together, arguing over every step we did not buy, and reconstructing the math on a whiteboard until it stopped feeling like magic.
+        </p>
+        <p>
+          My raw notes from that week were honestly a mess of half-formed intuitions, wrong guesses we had to walk back the next morning, and moments where the whole room stared at the same paragraph for forty minutes. So this is the cleaned-up version of that journey: what we actually covered, the parts that tripped us up the longest, what finally clicked, and the Bitcoin integration headaches we ran into by Day 4.
+        </p>
+        <p class="prose-disclaimer">
+          One disclaimer before getting into the weeds: SHRINCS is still an unaudited draft with work-in-progress proofs and no Bitcoin consensus rule behind it. Nothing here is production advice, and none of this should be used to protect real funds.
+        </p>
+
+        <h2>Day 1: One-Time Signatures, Hash Chains, and the Checksum Trap</h2>
+
+        <p>
+          We started at the bottom of the stack with Lamport signatures (1979), working through Berkeley's security book. The core idea is almost embarrassingly simple: if you have a one-way function <i>f</i> (like a cryptographic hash), you can build a one-time signature out of it. For an <i>n</i>-bit message digest, you pick 2<i>n</i> random secrets arranged in two rows, and your public key is just <i>f</i> applied to each of them. To sign a message, you look at each bit of the digest and reveal the matching secret from either row 0 or row 1. Verification is just hashing what you received and checking that it matches the public key.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/01-lamport.png" alt="Lamport one-time signature construction and the two-signature full key leak from Berkeley CS161 Lecture 5">
+          <figcaption>Lamport one-time signature construction and the two-signature full key leak (Berkeley CS161, Lecture 5).</figcaption>
+        </figure>
+
+        <p>
+          The security argument is a clean reduction: if an adversary can forge a signature in the one-time game with advantage &gamma;, you can turn that adversary into an inverter for the underlying one-way function <i>f</i> with advantage &gamma; / 2<i>n</i>. The catch is right there in the name. It is strictly one-time, and the keys are huge. For a 256-bit digest, you are carrying 512 secret values (16 KiB for the private key, 16 KiB for the public key, and 8 KiB for a single signature). Worse, if you ever sign two complementary messages like 0<sup><i>n</i></sup> and 1<sup><i>n</i></sup> with the same key, you literally hand over the entire private key.
+        </p>
+
+        <p>
+          From there we moved to the obvious next question: how do you go from signing once to signing many times? The answer is a Merkle tree committing a pile of one-time public keys under a single root. Nobody wants to precompute and store a tree with 2<sup>256</sup> leaves, so you generate the one-time keys lazily from a master seed using a pseudorandom function (PRF), trading storage for extra math. We also paused to make sure we had the collision math straight: picking two leaves at random from 2<sup>256</sup> options collides with probability 2<sup>&minus;256</sup>, whereas the 2<sup>&minus;128</sup> number people quote from the lecture is a birthday bound after roughly 2<sup>64.5</sup> signatures (<i>q</i><sup>2</sup> / 2<sup>257</sup>), not the chance of a single pair colliding.
+        </p>
+
+        <p>
+          Even with a Merkle tree, 8 KiB per Lamport signature is brutal. That brought us to Winternitz one-time signatures (WOTS) in NIST SP 800-208, Section 3.1. Instead of signing one bit at a time with two separate secrets, you encode the message digest in base <i>b</i> (for example <i>b</i> = 16, so 4-bit nibbles) and replace pairs of keys with hash chains of length <i>b</i> &minus; 1. You pick a random secret <i>x</i><sub><i>k</i></sub> (192 or 256 bits), and the public key for that digit is <i>pub</i><sub><i>k</i></sub> = <i>H</i><sup><i>b</i>&minus;1</sup>(<i>x</i><sub><i>k</i></sub>). To sign a digit <i>N</i><sub><i>k</i></sub>, you hash the secret <i>N</i><sub><i>k</i></sub> times and publish <i>s</i><sub><i>k</i></sub> = <i>H</i><sup><i>N</i><sub><i>k</i></sub></sup>(<i>x</i><sub><i>k</i></sub>). The verifier finishes the remaining <i>b</i> &minus; 1 &minus; <i>N</i><sub><i>k</i></sub> hashes and checks whether it lands on <i>pub</i><sub><i>k</i></sub>.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/02-wots-chain.png" alt="A Winternitz hash chain for base b equals 4 from NIST SP 800-208 Figure 1">
+          <figcaption>A Winternitz hash chain for base <i>b</i> = 4 (NIST SP 800-208, Figure 1).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/03-wots-sign-verify.png" alt="Signing a digit and completing the chain during verification from NIST SP 800-208 Figure 2">
+          <figcaption>Signing a digit <i>N</i><sub><i>k</i></sub> = 1 and completing the chain during verification (NIST SP 800-208, Figure 2).</figcaption>
+        </figure>
+
+        <p>
+          This was the first place we actually got uncomfortable and stuck for a while. Two things bothered us immediately. First, if a digit in the digest happens to be 0, the signature reveals the raw secret <i>x</i><sub><i>k</i></sub> directly, which felt wrong on instinct. Second, once someone sees <i>s</i><sub><i>k</i></sub> = <i>H</i><sup><i>N</i><sub><i>k</i></sub></sup>(<i>x</i><sub><i>k</i></sub>), nothing stops them from hashing it forward a few more times to forge a valid signature for any larger digit!
+        </p>
+
+        <p>
+          Two realizations unlocked the whole thing. First, every single digit position has its own completely independent secret <i>x</i><sub><i>k</i></sub>, so revealing <i>x</i><sub>6</sub> says nothing about <i>x</i><sub>0</sub> through <i>x</i><sub>5</sub> (Figure 3 of the NIST doc finally made that concrete for everyone in the room). Second, the forward-extension attack is exactly why WOTS adds a checksum <i>C</i> = &sum;(<i>b</i> &minus; 1 &minus; <i>N</i><sub><i>k</i></sub>) and signs the checksum digits on their own hash chains. If an attacker tries to push any message digit upward by hashing forward, the checksum goes down. And lowering a checksum digit means walking backward along a hash chain, which requires inverting <i>H</i>.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/04-wots-checksum-attack.png" alt="Why naive Winternitz chains allow forward-extension forgery and how the checksum stops it from NIST SP 800-208 Section 3.1">
+          <figcaption>Why naive Winternitz chains allow forward-extension forgery, and how the checksum stops it (NIST SP 800-208, Section 3.1).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/05-wots-example-table.png" alt="Worked Winternitz example for a 32-bit digest in base 16 with its checksum chains from NIST SP 800-208 Figure 3">
+          <figcaption>Worked Winternitz example for a 32-bit digest in base 16 with its checksum chains (NIST SP 800-208, Figure 3).</figcaption>
+        </figure>
+
+        <p>
+          We also argued over a chosen-message edge case: what happens if a message digest comes out as all zeros? At first glance, that looks catastrophic because every single message-chain secret <i>x</i><sub><i>k</i></sub> gets revealed raw. It turns out one signature on an all-zero digest still does not let an attacker forge any other message, because the checksum is pinned at its maximum value and cannot be moved backward. However, if you ever let the same WOTS key sign two chosen messages, like an all-zero digest and an all-ones (<code>0xFF...</code>) digest, you reveal every secret across both the message chains and the checksum chains, and the attacker gets universal forgery. So once again, one-time really means one-time.
+        </p>
+
+        <p>
+          Compared to Lamport's 8 KiB signatures, Winternitz shrinks(lol) things dramatically. Even in full 256-bit XMSS (with <i>n</i> = 32, <i>h</i> = 10, <i>w</i> = 16), the whole signature drops to around 2.5 KiB, and when you target 128-bit security (<i>n</i> = 16) later in schemes like SHRINCS, the one-time part gets much smaller still.
+        </p>
+
+        <h2>Day 2 (Morning): XMSS and the Start of Our <code>SEED</code> / <code>ADRS</code> Headache</h2>
+
+        <p>
+          By the end of Day 1 and the morning of Day 2, we moved into RFC 8391 for WOTS+ and XMSS (eXtended Merkle Signature Scheme). An XMSS key packs 2<sup><i>h</i></sup> WOTS+ one-time keys under a single binary Merkle tree. Because each WOTS+ public key is actually a vector of chain endpoints, XMSS compresses each one into a single leaf using an unbalanced binary tree called an L-tree. Internal nodes are then combined upward using randomized tree hashing (<code>RAND_HASH</code>), and the <code>treehash</code> algorithm builds the tree using a small stack so you can discard finished subtrees as you go instead of keeping the whole tree in memory.
+        </p>
+
+        <p>
+          An XMSS signature carries four things: the leaf index <code>idx_sig</code>, a randomness value <code>r</code> (used as a salt/nonce when hashing the message), the WOTS+ signature <code>sig_ots</code>, and the authentication path (<code>auth[0]</code> through <code>auth[h - 1]</code>), which is one sibling node per level from the leaf up to the root.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/06-xmss-auth-path.png" alt="How XMSS addresses nodes and selects siblings for the authentication path from RFC 8391 Section 4.1.8">
+          <figcaption>How XMSS addresses nodes and selects siblings for the authentication path (RFC 8391, Section 4.1.8).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/07-xmss-sig-format.png" alt="The XMSS signature byte layout from RFC 8391 Section 4.1.8">
+          <figcaption>The XMSS signature byte layout (RFC 8391, Section 4.1.8).</figcaption>
+        </figure>
+
+        <p>
+          Verification (<code>XMSS_rootFromSig</code>) is surprisingly clean and fast. The verifier finishes the WOTS+ chains to recover a candidate one-time public key, compresses it through the L-tree to get a candidate leaf, and climbs the authentication path using <code>RAND_HASH</code> up to a candidate root. If that computed root matches the published XMSS public key, the signature is valid. Because the path length is logarithmic in the number of leaves, verification is not nearly as painful as people expect.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/08-xmss-root-from-sig.png" alt="Algorithm 13 XMSS_rootFromSig from RFC 8391 Section 4.1.10">
+          <figcaption>Algorithm 13 (<code>XMSS_rootFromSig</code>): climbing from a WOTS+ signature back to the XMSS root (RFC 8391, Section 4.1.10).</figcaption>
+        </figure>
+
+        <p>
+          What genuinely tripped us up here, and kept coming back all week, was <code>SEED</code> and <code>ADRS</code>. Every single hash call inside WOTS+, L-trees, and the Merkle tree takes a public <code>SEED</code> (which still has to come from good entropy) and an <code>ADRS</code> struct encoding the exact type and coordinates of that node in the tree. On Day 1 and Day 2, it felt like an annoyingly heavy salt designed to make every hash unique and kill precomputation, and we were not completely satisfied with that hand-wavy answer. We even stopped to debate how an attack on an internal node would work if you only see one side (<code>LEFT</code> or <code>RIGHT</code>) and try to brute-force the parent. It was pointed out that looking at public tree data does not let you freely collide two chosen inputs; you are stuck trying to hit a fixed target, which makes it a second-preimage problem rather than a standard collision problem. We parked the deeper proof question for Day 3.
+        </p>
+
+        <p>
+          Before leaving XMSS, an operational point was raised that stuck with me for the rest of the week. In Bitcoin today, address reuse is mostly a privacy footgun. In stateful hash-based schemes like XMSS, reusing a signing state stops being about privacy and turns directly into key leakage and real loss of funds. That shift in what a "normal wallet mistake" costs is huge.
+        </p>
+
+        <h2>Day 2 (Afternoon): Dropping State with SPHINCS+, FORS, and SHRINCS</h2>
+
+        <p>
+          After XMSS (and a quick look at multi-tree <code>XMSS<sup>MT</sup></code>), we jumped into SPHINCS+ and NIST's FIPS 205 (SLH-DSA) to see how you get rid of state altogether.
+        </p>
+
+        <p>
+          When reading fast, it is easy to blur the pieces of SPHINCS+ together, so it helped to separate them cleanly on the board. There are two distinct layers doing different jobs:
+        </p>
+
+        <ol>
+          <li>
+            <strong>FORS (Forest of Random Subsets)</strong> sits at the bottom. It is a <em>few-time</em> signature scheme made of <i>k</i> small Merkle trees of height <i>a</i>. The message digest selects one leaf from each of those <i>k</i> trees. Unlike WOTS, a FORS key pair does not collapse immediately if it gets selected twice. Each reuse reveals more secret leaves, so security degrades gradually, and the analysis bounds how much reuse is safe.
+          </li>
+          <li>
+            <strong>The Hypertree</strong> sits above FORS. It is <i>d</i> layers of XMSS-style trees (each of height <i>h</i>&prime;). The WOTS-TW keys at the bottom layer of the hypertree sign the recovered FORS public key (so FORS is never verified in isolation), and each layer above signs the root of the layer below it, all the way up to a single public root.
+          </li>
+        </ol>
+
+        <p>
+          Another trap we had to correct in our own heads was <em>why</em> stateless schemes stay secure. It is tempting to just say "the space of keys is so massive that random selection will never hit the same key twice." That is not the actual security argument. Stateless security depends on three things working together: a bounded signature budget (2<sup>64</sup> signatures per key in standard FIPS 205 sets), multi-target security of tweakable hash functions, and the few-time security analysis of FORS when bottom key pairs are occasionally reused.
+        </p>
+
+        <p>
+          The problem for Bitcoin is size. A standard <code>SLH-DSA-SHA2-128s</code> signature is 7,856 bytes. In a system where every byte pays fees and competes for block weight, jumping from 64-byte Schnorr signatures to almost 8 kilobytes hurts a lot.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/09-shrincs-challenges.png" alt="The two core headaches for hash-based signatures in Bitcoin from SHRINCS Security Analysis Section 1.1">
+          <figcaption>The two core headaches for hash-based signatures in Bitcoin: signature size and the stateful vs. stateless tradeoff (SHRINCS Security Analysis, Section 1.1).</figcaption>
+        </figure>
+
+        <p>
+          That brought us straight into <strong>SHRINCS</strong> ("Shrunken SPHINCS"), after skimming Kudinov and Nick's background paper (<code>ePrint 2025/2203</code>). SHRINCS tries to give Bitcoin the best of both worlds by packing <strong>two signing paths under a single 48-byte public key</strong> (<code>pk_seed || sl_root || sf_root</code>):
+        </p>
+
+        <ul>
+          <li>
+            A <strong>compact stateful path</strong> built from a flexible Merkle tree (FXMSS) and a modified one-time scheme called <strong>WOTS+C</strong>. You can pick an unbalanced tree (<strong>UXMSS</strong>) where early signatures are very small (starting at 548 bytes) and grow the more times you reuse the key, or a balanced tree (<strong>BXMSS</strong>) where every signature has a constant size. Both shapes use the exact same verifier. The tradeoff becomes completely explicit: how often you expect to reuse a key versus how many bytes you want to pay per signature.
+          </li>
+          <li>
+            A <strong>stateless fallback path</strong> derived from SLH-DSA with a non-standard parameter set that lowers the signature budget from 2<sup>64</sup> down to 2<sup>40</sup>, bringing the fallback signature size down to 5,777 bytes.
+          </li>
+        </ul>
+
+        <p>
+          The trick that lets SHRINCS shave bytes off the stateful path is <strong>WOTS+C</strong>. In SLH-DSA, WOTS-TW keeps a computed checksum and does no grinding. WOTS+C drops the checksum chains completely and enforces a <strong>constant-sum rule</strong> instead: across its 32 four-bit chains, the digits must sum to exactly 240. To sign, the signer grinds a 16-bit counter through <code>H_grind</code> until the message digest maps to a set of digits that sums to 240, picks the smallest valid counter (deterministically, so you never leak two different chain sets for the same message), and puts those 2 bytes at the start of the signature. Because raising any digit upward now forces another digit downward to keep the sum at 240, the forward-extension forgery is still blocked, while you save the bytes that checksum chains would have eaten. You are trading a bit of signing compute for smaller signatures.
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/10-shrincs-h-grind.png" alt="The H_grind function used by WOTS+C to search for a constant-sum encoding from SHRINCS Security Analysis">
+          <figcaption>The <code>H_grind</code> function used by WOTS+C to search for a constant-sum encoding (SHRINCS Security Analysis).</figcaption>
+        </figure>
+
+        <p>
+          One thing I really liked when inspecting the SHRINCS spec was how paranoid the domain separation is between the two paths. Comparing <code>H<sub>msg</sub><sup>sl</sup></code> against <code>H<sub>msg</sub><sup>sf</sup></code>, <code>PRF<sub>msg</sub><sup>sl</sup></code> against <code>PRF<sub>msg</sub><sup>sf</sup></code>, and the 22-byte <code>ADRS</code> layouts made it clear that nothing is allowed to mix across paths. The stateful message hash binds the leaf <code>idx</code>, the stateful PRF pads the key with <code>0xFF<sup>48</sup></code>, and the address bytes switch cleanly between <code>layer address + tree address</code> (for the stateless hypertree) and <code>node height + node index</code> (for the single stateful FXMSS tree).
+        </p>
+
+        <figure class="prose-figure">
+          <img src="images/11-shrincs-h-msg-sl.png" alt="Stateless message digest H_msg^sl formula from SHRINCS Security Analysis">
+          <figcaption>Stateless message digest <code>H<sub>msg</sub><sup>sl</sup></code> (SHRINCS Security Analysis).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/12-shrincs-h-msg-sf.png" alt="Stateful message digest H_msg^sf formula binding idx from SHRINCS Security Analysis">
+          <figcaption>Stateful message digest <code>H<sub>msg</sub><sup>sf</sup></code>, explicitly binding the leaf index <code>idx</code> (SHRINCS Security Analysis).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/13-shrincs-prf-msg.png" alt="Domain-separated PRF_msg^sl and PRF_msg^sf definitions from SHRINCS Security Analysis">
+          <figcaption>Domain-separated <code>PRF<sub>msg</sub><sup>sl</sup></code> and <code>PRF<sub>msg</sub><sup>sf</sup></code> definitions (SHRINCS Security Analysis).</figcaption>
+        </figure>
+
+        <figure class="prose-figure">
+          <img src="images/14-shrincs-adrs-layout.png" alt="22-byte ADRS layouts for stateless hypertree path versus stateful FXMSS path from SHRINCS Security Analysis Figures 1 and 2">
+          <figcaption>22-byte <code>ADRS</code> layouts for the stateless hypertree path versus the single-tree stateful FXMSS path (SHRINCS Security Analysis, Figures 1 and 2).</figcaption>
+        </figure>
+
+        <p>
+          We also had to unlearn an early misconception about state recovery. At first, we wondered whether restoring a backup or running two devices with the same seed meant having to reconstruct state across every potential leaf. Under SHRINCS's actual state rules, that is completely forbidden. The signer must commit the incremented counter <em>before</em> running the signing math (store-then-sign), never decrement it, and never back up, export, or share the counter. If a device dies, gets restored from a seed phrase, or has any doubt about its state, the wallet must stop using the stateful path and fall back to stateless signing. Reusing a stateful WOTS+C leaf is a real forgery hazard, not a harmless edge case.
+        </p>
+
+        <h2>Day 3: Multi-Target Hash Attacks (Where <code>ADRS</code> Finally Clicked)</h2>
+
+        <p>
+          Day 3 was proof day: digging into the SHRINCS Security Analysis repo and Hülsing, Rijneveld, and Song's 2015 paper on mitigating multi-target attacks (<code>ePrint 2015/1256</code>).
+        </p>
+
+        <p>
+          This was the day our Day 1/Day 2 <code>SEED</code> + <code>ADRS</code> confusion finally went away. Without unique per-key seeds and per-node addresses, you do not just have one hash target to protect; every node in your tree, and every node in every other user's tree on the Bitcoin network, joins the same giant pool of targets. In a multi-target second-preimage setting, an attacker trying to hit <em>any</em> of <i>T</i> targets gets a real speedup, meaning your security margin quietly erodes as trees get bigger and more keys exist on-chain.
+        </p>
+
+        <p>
+          Injecting <code>PK.seed</code> and <code>ADRS</code> into every hash call fixes two things at once. First, it isolates every hash to a single target (your key, your exact tree coordinate), so adding more nodes does not widen the attacker's target pool. Second, it commits every hash to its exact structural position, stopping an attacker from lifting a valid subtree from one spot and grafting or overlapping it somewhere else. To forge a signature, you have to match the exact <code>ADRS</code> chain all the way from the bottom up to the target root.
+        </p>
+
+        <p>
+          In the afternoon, reading the multi-target paper, we still hit a wall for a while on one formal detail: why the paper's framework did not require deterministic hash constructions the way we expected. After chewing on it for a bit, it made more sense once we framed it through keyed/randomized hash families and random oracle modeling rather than a single unkeyed hash function. Still, Day 3 was a good reminder of how much subtle work sits underneath "just add a salt."
+        </p>
+
+        <h2>Day 4: Bitcoin Integration Dramas and Real-World Trade-Offs</h2>
+
+        <p>
+          By Day 4, we moved from whiteboard cryptography into the messy part: how any of this actually fits into Bitcoin consensus, scripts, and wallets. We spent the day reading Delving Bitcoin proposals (separate leaf types for ECC and PQC scripts, Bird of Prey 2, the cryptography upgrade design thread, the <code>ghost-qubit-pocs</code> repository, and the fresh BIP PR #2407).
+        </p>
+
+        <p>
+          The cleanest mental model for on-chain integration was adding a dedicated opcode (something like <code>OP_CHECKSHRINCS</code>) that takes a SHRINCS public key and signature, allowing hybrid scripts where spending requires classical ECC <em>and</em> SHRINCS. If elliptic curves break tomorrow, the SHRINCS check still holds the coins.
+        </p>
+
+        <p>
+          That immediately opened up the <strong>toolbox debate</strong>. Classical ECC has spoiled Bitcoin developers. Schnorr and Taproot give us MuSig2, adaptor signatures, compact multisigs, clean HD derivation, and a bunch of clever L2 constructions. Moving to hash-based signatures throws most of that toolbox out the window. A point was brought up that I keep coming back to: maybe basic pay-to-pubkey security is the one essential thing we have to preserve, and everything else in the toolbox is nice to have and can be rebuilt over time. At the same time, it was hard not to feel annoyed by how comfortable the ecosystem has gotten assuming we will always have the convenience of classical ECC.
+        </p>
+
+        <p>
+          From there we hit the usual Bitcoin governance landmines:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Hiding public keys:</strong> It was mentioned that public keys should stay behind hashes until spend time (like P2MR / script-only commitments), so raw keys are not sitting exposed on-chain waiting for a quantum computer.
+          </li>
+          <li>
+            <strong>Confiscation vs. Tripwire:</strong> The debate over old vulnerable coins came back up, along with "tripwire" mechanisms. Looking closer, a tripwire is not strictly blunt confiscation; it is more about disabling a non-quantum-resistant spend path if ECC breaks. Even so, parts of the tripwire design still felt awkward and clunky to us.
+          </li>
+          <li>
+            <strong>Wallet complexity:</strong> Hybrid setups with a PQC fallback are way easier to sell to users because you do not break everyone's workflow overnight. From the perspective of wallets and hardware signers, though, that "small UX change" turns into a massive spike in complexity: managing multiple key types, hiding sharp edges so users cannot accidentally wreck indices or reuse stateful leaves, and keeping recovery sane.
+          </li>
+          <li>
+            <strong>Larger classical curves and NIST allergies:</strong> In the afternoon we talked about what happens if a quantum threat shows up sooner than expected, and the idea of leaning on larger classical curves as an interim measure (which are still ECC and still breakable by Shor's algorithm, just with higher resource thresholds). One thing that genuinely irritated us in the wider debate was seeing people push obscure alternative curves purely out of knee-jerk distrust of NIST standardization. When you need a boring, heavily studied, monolithic brick that might have to hold real value under pressure, being contrarian just to avoid a NIST stamp feels completely backwards.
+          </li>
+        </ul>
+
+        <h2>Where This Left Me</h2>
+
+        <p>
+          Walking out of those four days, the math mostly made sense on paper. What kept nagging at me, especially working on Krux day to day, was the hardware reality. Checking whether a scheme works on a laptop is one thing; trying to fit stateful and stateless hash-based signing onto a tiny, air-gapped hardware signer with no secure element is a very different problem.
+        </p>
+
+        <p>
+          That question bothered me enough that I started building a small research proof-of-concept around it right after the deep dive. I am keeping the details, design choices, and numbers out of this post for now because I plan to publish a proper write-up on Delving Bitcoin first before bringing a version of it over here.
+        </p>
+
+        <p>
+          Anyway, those are my cleaned-up notes from a pretty intense week. Hopefully this made the progression from Lamport to SHRINCS a little easier for you to follow, and I hope it was worth your time.
+        </p>
+
+        <h2>References</h2>
+
+        <ul class="prose-refs">
+          <li>Matthew Green, <a href="https://blog.cryptographyengineering.com/2018/04/07/hash-based-signatures-an-illustrated-primer/" target="_blank" rel="noopener noreferrer">Hash-based Signatures: An Illustrated Primer ↗</a></li>
+          <li>Berkeley CS161 Security Book, <a href="https://securitybook.eecs.berkeley.edu/chapters/lec05.html" target="_blank" rel="noopener noreferrer">Lecture 5: Lamport Signatures and One-Time to Many-Time ↗</a></li>
+          <li>NIST SP 800-208, <a href="https://csrc.nist.gov/pubs/sp/800/208/final" target="_blank" rel="noopener noreferrer">Recommendation for Stateful Hash-Based Signature Schemes (Section 3.1: Winternitz) ↗</a></li>
+          <li>RFC 8391, <a href="https://www.rfc-editor.org/rfc/rfc8391.html" target="_blank" rel="noopener noreferrer">XMSS: eXtended Merkle Signature Scheme ↗</a></li>
+          <li>Bernstein et al., <a href="https://sphincs.org/data/sphincs%2B-paper.pdf" target="_blank" rel="noopener noreferrer">The SPHINCS+ Signature Framework ↗</a></li>
+          <li>NIST FIPS 205, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">Stateless Hash-Based Digital Signature Standard (SLH-DSA) ↗</a></li>
+          <li>Hülsing, Rijneveld, Song (2015), <a href="https://eprint.iacr.org/2015/1256" target="_blank" rel="noopener noreferrer">Mitigating Multi-Target Attacks in Hash-based Signatures (ePrint 2015/1256) ↗</a></li>
+          <li>Kudinov, Nick (2025), <a href="https://opencryptology.org/2025/2203" target="_blank" rel="noopener noreferrer">Hash-based Signature Schemes for Bitcoin (ePrint 2025/2203) ↗</a></li>
+          <li>SHRINCS Draft BIP, <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md" target="_blank" rel="noopener noreferrer">SHRINCS Specification (<code>SHRINCS.md</code>) ↗</a></li>
+          <li>SHRINCS, <a href="https://github.com/SHRINCS/Security-Analysis" target="_blank" rel="noopener noreferrer">Security Analysis Repository ↗</a></li>
+          <li>RFC 10033, <a href="https://www.rfc-editor.org/rfc/rfc10033.html" target="_blank" rel="noopener noreferrer">Hash-Based Signatures: State and Backup Management ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288" target="_blank" rel="noopener noreferrer">Separate leaf types for ECC and PQC scripts ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/bird-of-prey-2-non-malleable-schnorr-pq-signatures/2514" target="_blank" rel="noopener noreferrer">Bird of Prey 2: Non-malleable Schnorr PQ Signatures ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener noreferrer">Design for a Bitcoin Cryptography Upgrade ↗</a></li>
+          <li>Eddie Oz, <a href="https://github.com/eddieoz/ghost-qubit-pocs" target="_blank" rel="noopener noreferrer">ghost-qubit-pocs ↗</a></li>
+          <li>Bitcoin BIPs, <a href="https://github.com/bitcoin/bips/pull/2407" target="_blank" rel="noopener noreferrer">PR #2407 ↗</a></li>
+        </ul>
+      </article>
+
+      <a class="back-link" href="../index.html">← Return to Monologues &amp; Notes</a>
+    </main>
+
+    <footer>
+      Chapter III · Monologues &amp; Notes
+    </footer>
+  </div>
+</body>
+</html>
