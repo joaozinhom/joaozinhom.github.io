@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From CSTC40 to Cheapino v2 · joaozinho.dev</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="book">
+    <header class="running-header">
+      <a class="site-title" href="../../index.html">
+        <svg class="pixel-icon" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#9b84c4"/>
+          <rect x="3" y="3" width="10" height="10" fill="#d4894a"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e6dfd3"/>
+          <rect x="7" y="4" width="2" height="8" fill="#2b2834"/>
+          <rect x="10" y="10" width="2" height="5" fill="#6fa37b"/>
+        </svg>
+        <span>joaozinho.dev</span>
+      </a>
+      <nav class="nav" aria-label="Chapters">
+        <a href="../../index.html">Profile</a>
+        <a href="../../links/index.html">Linktree</a>
+        <a href="../../interests/index.html">Interests</a>
+        <a class="active" href="../index.html">Notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro note-intro">
+        <span class="kicker">Chapter III · Note 003 · Keyboards · Setup</span>
+        <h1>From CSTC40 to Cheapino v2</h1>
+      </section>
+
+      <div class="divider" aria-hidden="true">✦</div>
+
+      <article class="prose">
+        <p>
+          When I first got into the world of ortholinear keyboards, my first board was a CSTC40. It is a cool keyboard, but it forces your wrists really close together (you end up looking like a T-Rex), and even though it is more ergonomic than a conventional keyboard and very portable, I still felt like one step was missing for me in this world. Do not get me wrong, I like unibody keyboards too. I also considered buying the KBDcraft Israfel, and recently I thought about getting the Keychron Q15 Max for my Linux PC and gaming, but between cost and curiosity I really wanted to try a split. Back when I picked up the Cheapino, my main options, like everyone else who falls down the AliExpress rabbit hole, were the Corne and the Sofle. Neither of them really worked for me, because your thumb has to tuck way too far inward to reach the innermost thumb key, and the Sofle still has too many buttons, which felt like a bit of a regression coming from the CSTC40 where I had already gotten used to fewer keys. Around that time I also looked at the Tergo (a Brazilian board), the Totem, and the ZSA Voyager (from the makers of the Moonlander), but all of them felt like too big of an investment for something I did not even know I would adapt to. So I decided to go after the cheapest thing possible that still delivers absurd value for the money: the Cheapino v2. The person who introduced me to it was a friend who sold me my used CSTC40. He had bought a Cheapino after selling his own Corne and told me he liked it. I tried it out, liked the thumb position (something I am pretty picky about), and immediately ordered one on AliExpress. The entries below are short logs from using my beloved little keyboard at different points in time, and at the end there is a guide to how I actually use its layers (there are a lot of them)...
+        </p>
+
+        <p>
+          <strong>First weeks:</strong> I am still adapting, but it is genuinely much more comfortable. My layers are already up on my <a href="https://github.com/joaozinhom/Personal-configs/tree/main/keyboards/cheapinov2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>. I am still getting used to things, especially the resting position of my hands, though I have to admit macOS helps a lot here. I worry much less about Ctrl since it has far fewer responsibilities, and on top of that, accented letters have a much simpler setup using numbers...
+        </p>
+
+        <p>
+          <strong>3 months later:</strong> A few months later I am back to write more of this piece. I am pretty comfortable with the layout now. As I see it today, portability and price are this keyboard's biggest advantages. I have been running some experiments I never had the chance to try on my old CSTC40. Unlike some other keyboards with more limited layers, the Cheapino v2 gives you around 12 layers to fill however you want, so I built a dual-block layout with one set for Linux and another for macOS, since on Mac I use Cmd the way I use Ctrl (what I mean by that will be clearer in the screenshots below). The mouse emulator is great, and for the first time I actually felt like venturing into the world of Vim motions. I have been using plugins in my VS Code and my browser, and overall my whole setup is much more keyboard-focused. The only thing I am still thinking about doing is swapping the switches to low-profile ones to make it even more compact so it fits better in the pouch I take to university. My typing speed jumped quite a bit, up to around 80 WPM from around 60 WPM, and I already catch myself going long stretches without touching my mouse, which is a bit of a shame because I have a really good Logitech trackball...
+        </p>
+
+        <p>
+          <strong>1 year later:</strong> After a year using the Cheapino, I have come to the conclusion that it is one of the best purchases I have ever made. Despite the cheap price and the build quality not being the greatest, the ergonomics and key placement, at least for me, are perfect. I am strongly leaning toward buying the Expensivo (the Bluetooth version of the Cheapino). I know there might be better options out there now that I have figured out the thumb-cluster style I like (a more open reach, opposite to the Corne). I could try the Totem (a bit different) or the Temper (same thumb reach, though a very different key layout). Tap dancing no longer bothers me at all. I have built a very fluid setup in my head, and there are things I cannot really explain in words; I have to show them, because they live in my muscle memory rather than my conscious memory. So below are the screenshots and a walkthrough of how I set up and use all these combinations.
+        </p>
+
+        <h2>How I Use the Cheapino v2 (<code>cheapinov2_v2.vil</code>)</h2>
+
+        <p>
+          This is my Vial keymap for the <strong>Cheapino v2</strong> (split 3x5 matrix + 3 thumb keys per half, 1 center key, and 1 rotary encoder). The whole idea behind the layout is simple: <strong>the layers are duplicated into two OS blocks</strong>, so switching between my MacBook and my Linux desktop does not break my muscle memory.
+        </p>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Block</th>
+                <th>Layers</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>macOS</strong> (primary)</td>
+                <td><code>0</code> <code>1</code> <code>2</code> <code>3</code></td>
+                <td>Default block when the board powers on</td>
+              </tr>
+              <tr>
+                <td><strong>Linux</strong></td>
+                <td><code>4</code> <code>5</code> <code>6</code> <code>7</code></td>
+                <td>Mirrored block, activated via toggle</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Layers <code>8</code> through <code>13</code> are left as <code>KC_TRNS</code> (unused). For quick reference across the diagrams below: <code>TD(n)</code> is a tap dance, <code>MO(n)</code> is a momentary layer, <code>TG(n)</code> toggles a layer, and <code>Mn</code> triggers a macro. On each half, the three thumb keys go from outer to inner (left thumb: outer, middle, inner; right thumb: inner, middle, outer).
+        </p>
+
+        <h3>Switching OS</h3>
+
+        <p>
+          The single <strong>center key</strong> sitting between the two halves acts as the OS switch:
+        </p>
+
+        <ul>
+          <li>On <strong>macOS</strong> (<code>Layer 0</code>), the center key is <code>Media Play</code>. To reach the OS toggle, I hold <code>MO(1)</code> + <code>MO(2)</code> together to enter <code>Layer 3</code>, where the center key becomes <code>TG(4)</code>.</li>
+          <li>On <strong>Linux</strong> (<code>Layer 4</code>), the center key is already <code>TG(4)</code> directly, so a single tap drops me right back into macOS.</li>
+        </ul>
+
+        <blockquote>
+          In short: leaving macOS takes the thumb combo plus the center key, while coming back from Linux is just one tap on the center key.
+        </blockquote>
+
+        <h2>macOS Block (Layers 0 to 3)</h2>
+
+        <h3>Layer 0: Base (macOS)</h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer0.png" alt="Cheapino v2 Vial screenshot of Layer 0 macOS base layout">
+          <figcaption>Layer 0 (macOS Base): standard 30-key QWERTY alphas, thumb modifiers, Media Play on the center key, and Volume on the encoder.</figcaption>
+        </figure>
+
+        <p>
+          The 30 alphanumeric keys are pure <strong>QWERTY</strong>. Every modifier lives on the thumb cluster, with no home-row mods at all: <code>Shift</code>, <code>Cmd</code>, and <code>Alt</code> are all thumb holds.
+        </p>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Thumb key</th>
+                <th>Tap</th>
+                <th>Hold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TD(0)</code> left outer</td>
+                <td><code>Cmd+Space</code> (Spotlight)</td>
+                <td><code>Cmd</code></td>
+              </tr>
+              <tr>
+                <td><code>TD(2)</code> left middle</td>
+                <td><code>Space</code></td>
+                <td><code>Alt / Option</code></td>
+              </tr>
+              <tr>
+                <td><code>MO(1)</code> left inner</td>
+                <td>(none)</td>
+                <td>Layer 1 (numbers / navigation)</td>
+              </tr>
+              <tr>
+                <td><code>MO(2)</code> right inner</td>
+                <td>(none)</td>
+                <td>Layer 2 (symbols / F-keys)</td>
+              </tr>
+              <tr>
+                <td><code>TD(1)</code> right middle</td>
+                <td><code>Enter</code></td>
+                <td>Right <code>Shift</code></td>
+              </tr>
+              <tr>
+                <td><code>Bksp</code> right outer</td>
+                <td><code>Backspace</code></td>
+                <td>(none)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Layer 1: Numbers and Navigation (macOS) · <code>MO(1)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer1.png" alt="Cheapino v2 Vial screenshot of Layer 1 macOS numbers and navigation">
+          <figcaption>Layer 1 (macOS Numbers and Navigation): full number row on top, arrow keys on right home row, brightness on the encoder, and M2 screenshot on center.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Top row:</strong> full number row, <code>1</code> to <code>5</code> on the left and <code>6</code> to <code>0</code> on the right. Because I use <strong>autoshift</strong>, I do not need to hold Shift here; holding any number outputs its shifted symbol (<code>! @ # $ % ^ &amp; * ( )</code>).</li>
+          <li><strong>Right hand, home row:</strong> horizontal arrow cluster (<code>← ↓ ↑ →</code>) for navigation.</li>
+          <li><strong>Left hand:</strong> <code>Esc</code>, <code>Tab</code>, <code>LAlt</code>, and <code>LShift</code> right there without leaving the layer.</li>
+          <li><strong>Right thumbs:</strong> turn into pure modifiers and confirm keys (<code>LCtrl</code>, <code>Enter</code>, <code>LGui</code>).</li>
+          <li><strong>Encoder:</strong> switches from volume to <strong>screen brightness</strong>.</li>
+          <li><strong>Center key:</strong> fires <code>M2</code> = <code>Cmd+Shift+5</code> (macOS screenshot and screen recording overlay).</li>
+          <li>A big chunk of my daily navigation lives on this layer. This is where I switch browser tabs and cycle apps with <code>Cmd+Tab</code>.</li>
+        </ul>
+
+        <h3>Layer 2: Symbols, F-Keys, and Media (macOS) · <code>MO(2)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer2.png" alt="Cheapino v2 Vial screenshot of Layer 2 macOS symbols F-keys and media">
+          <figcaption>Layer 2 (macOS Symbols, F-Keys, and Media): F1 through F12, missing base symbols on right home row, media controls below, horizontal scroll on the encoder.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>F1 to F12:</strong> spread across the left hand plus the top row of the right hand.</li>
+          <li><strong>Right hand, home row:</strong> the symbols missing from the base layer (<code>- = [ ] \</code>).</li>
+          <li><strong>Right hand, bottom row:</strong> media controls (<code>Rewind</code>, <code>Mute</code>, <code>Fast Fwd</code>) alongside <code>'</code> and <code>`</code>.</li>
+          <li><strong>Left thumbs / right thumbs:</strong> <code>LGui</code>, <code>Space</code> on the left; <code>Enter</code>, <code>RAlt</code> on the right.</li>
+          <li><strong>Encoder:</strong> switches to <strong>horizontal scroll</strong> (<code>KC_WH_R</code> / <code>KC_WH_L</code>).</li>
+        </ul>
+
+        <h3>Layer 3: Mouse, RGB, and OS Toggle (macOS) · combo <code>MO(1)</code> + <code>MO(2)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer3.png" alt="Cheapino v2 Vial screenshot of Layer 3 macOS mouse RGB and OS toggle">
+          <figcaption>Layer 3 (macOS Adjust): reached by holding both inner thumb keys together. Mouse controls on the right, RGB controls on the left, TG(4) on the center key.</figcaption>
+        </figure>
+
+        <p>
+          This is my adjust layer, reachable only through the tri-layer combo (holding both inner thumb keys at the same time).
+        </p>
+
+        <ul>
+          <li><strong>Right hand:</strong> full mouse cluster with cursor movement (<code>↑ ← ↓ →</code>), left/right click (<code>Btn1</code>, <code>Btn2</code>), and vertical wheel scroll.</li>
+          <li><strong>Left hand:</strong> RGB tuning for Hue, Saturation, and Brightness across columns 1, 2, and 3; the home row increases (<code>RGB_HUI</code>, <code>RGB_SAI</code>, <code>RGB_VAI</code>) and the bottom row decreases (<code>RGB_HUD</code>, <code>RGB_SAD</code>, <code>RGB_VAD</code>).</li>
+          <li><strong>Center key (<code>TG(4)</code>):</strong> toggles into Linux mode.</li>
+          <li><strong>Encoder:</strong> cycles through RGB modes.</li>
+        </ul>
+
+        <h2>Linux Block (Layers 4 to 7)</h2>
+
+        <p>
+          The Linux block keeps the exact same 4-layer structure, swapping <code>Ctrl</code> into the slots where macOS uses <code>Cmd</code>.
+        </p>
+
+        <h3>Layer 4: Base (Linux) · <code>TG(4)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer4.png" alt="Cheapino v2 Vial screenshot of Layer 4 Linux base layout">
+          <figcaption>Layer 4 (Linux Base): identical QWERTY alphas, TD(3) for Super/Ctrl on the outer left thumb, and direct TG(4) on the center key to return to macOS.</figcaption>
+        </figure>
+
+        <p>
+          The 30 alphanumeric keys are identical to Layer 0. <code>TD(2)</code> (Space/Alt) and <code>TD(1)</code> (Enter/Shift) are shared between both operating systems. Here is what changes:
+        </p>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th>macOS (Layer 0)</th>
+                <th>Linux (Layer 4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Left outer thumb</td>
+                <td><code>TD(0)</code>: tap <code>Cmd+Space</code> / hold <code>Cmd</code></td>
+                <td><code>TD(3)</code>: tap <code>Super</code> / hold <code>Ctrl</code></td>
+              </tr>
+              <tr>
+                <td>Inner thumb layers</td>
+                <td><code>MO(1)</code> / <code>MO(2)</code></td>
+                <td><code>MO(5)</code> / <code>MO(6)</code></td>
+              </tr>
+              <tr>
+                <td>Center key</td>
+                <td><code>Media Play</code></td>
+                <td><code>TG(4)</code> (exit Linux block)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Layer 5: Numbers and Navigation (Linux) · <code>MO(5)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer5.png" alt="Cheapino v2 Vial screenshot of Layer 5 Linux numbers and navigation">
+          <figcaption>Layer 5 (Linux Numbers and Navigation): twin of Layer 1 with LCtrl on the G position and LAlt on the outer right thumb.</figcaption>
+        </figure>
+
+        <p>
+          Twin of Layer 1, with three small differences:
+        </p>
+
+        <ul>
+          <li>The <code>G</code> position (left hand, home row, column 5) is <code>LCtrl</code> instead of <code>LAlt</code>.</li>
+          <li>The outer right thumb is <code>LAlt</code> instead of <code>LGui</code>.</li>
+          <li>No screenshot macro on the center key, and the encoder is inactive (<code>KC_NO</code>).</li>
+        </ul>
+
+        <h3>Layer 6: Symbols, F-Keys, and Media (Linux) · <code>MO(6)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer6.png" alt="Cheapino v2 Vial screenshot of Layer 6 Linux symbols F-keys and media">
+          <figcaption>Layer 6 (Linux Symbols, F-Keys, and Media): twin of Layer 2 using Prev/Next track keys and LAlt on the outer right thumb.</figcaption>
+        </figure>
+
+        <ul>
+          <li>Media keys use <code>Prev Track</code> and <code>Next Track</code> instead of <code>Rewind</code> and <code>Fast Forward</code>, since Linux behaves better with <code>MPRV</code> and <code>MNXT</code>.</li>
+          <li>Outer right thumb is <code>LAlt</code> instead of <code>RAlt</code>.</li>
+          <li>Encoder is inactive.</li>
+        </ul>
+
+        <h3>Layer 7: Mouse (Linux) · combo <code>MO(5)</code> + <code>MO(6)</code></h3>
+
+        <figure class="prose-figure native-dark">
+          <img src="images/layer7.png" alt="Cheapino v2 Vial screenshot of Layer 7 Linux mouse layer">
+          <figcaption>Layer 7 (Linux Mouse): stripped-down version of Layer 3 carrying only the right-hand mouse cluster.</figcaption>
+        </figure>
+
+        <p>
+          A stripped-down version of Layer 3 containing only the mouse cluster on the right hand. There are no RGB keys, no thumb modifiers, and no toggle key here; to go back to macOS, I just release the combo and tap the center key on Layer 4.
+        </p>
+
+        <h2>How I Use It Day to Day</h2>
+
+        <p>
+          A keymap table shows where keys sit, not how the workflow actually feels. These are the habits that make the whole layout click in real use.
+        </p>
+
+        <h3>Autoshift on Numbers</h3>
+
+        <p>
+          With autoshift enabled, I do not need a dedicated Shift press for number-row punctuation. On <strong>Layer 1</strong>, holding a number outputs its symbol (<code>1</code> gives <code>!</code>, <code>2</code> gives <code>@</code>, all the way to <code>0</code> giving <code>)</code>), while a quick tap gives the digit. That keeps the navigation layer clean: one number row doubles as <code>! @ # $ % ^ &amp; * ( )</code> without spending a modifier key.
+        </p>
+
+        <h3>Accents on macOS</h3>
+
+        <p>
+          On Mac I do not bother with dead keys or a dedicated accents layer. I just use macOS's built-in <strong>press-and-hold</strong> menu: hold the letter (<code>a</code>, <code>e</code>, <code>o</code>, <code>c</code>, and so on), wait for the accent popup, and tap the matching number for the variant I want (<code>á à â ã ä</code>, <code>ç</code>, etc.). For me it is super practical and costs zero keys in the keymap (it relies on <code>ApplePressAndHoldEnabled</code>, which is macOS's default).
+        </p>
+
+        <h3>Switching Windows with <code>Cmd+Tab</code></h3>
+
+        <p>
+          I handle window switching with plain macOS <code>Cmd+Tab</code>, no extra window switcher app. In my keymap it lives on the navigation layer: I hold <code>MO(1)</code> and hit <code>Tab</code> (left home row) while holding the thumb <code>Cmd</code> key to cycle through apps normally.
+        </p>
+
+        <h3>Switching Browser Tabs</h3>
+
+        <p>
+          When I am <strong>not</strong> using Vimium, I jump between tabs directly from the keyboard with <code>Ctrl+Tab</code> and <code>Ctrl+Shift+Tab</code>. For moving across several tabs in a row, it feels faster than doing it through Vimium.
+        </p>
+
+        <h3>Vimium in the Browser</h3>
+
+        <p>
+          Inside the browser I run <strong>Vimium</strong> to keep mouse usage to a minimum: clicking links by hint letters, scrolling, searching, and navigating all from the keyboard. It fits the same philosophy as the keymap (thumb modifiers, hands parked on the home row), making the Layer 3 mouse cluster an exception rather than the rule.
+        </p>
+
+        <h2>Tap Dances, Combos, Macros, and Encoder</h2>
+
+        <h3>Tap Dances (230 ms tapping term)</h3>
+
+        <p>
+          Every tap dance follows the same rule: <strong>character on tap, modifier on hold</strong>. That is what frees up all 30 alphanumeric keys to stay strictly letters.
+        </p>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tap</th>
+                <th>Hold</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TD(0)</code></td>
+                <td><code>Cmd+Space</code> (Spotlight)</td>
+                <td><code>Cmd</code></td>
+                <td>Layer 0, left outer thumb</td>
+              </tr>
+              <tr>
+                <td><code>TD(1)</code></td>
+                <td><code>Enter</code></td>
+                <td>Right <code>Shift</code></td>
+                <td>Layers 0 &amp; 4, right middle thumb</td>
+              </tr>
+              <tr>
+                <td><code>TD(2)</code></td>
+                <td><code>Space</code></td>
+                <td><code>Alt</code></td>
+                <td>Layers 0 &amp; 4, left middle thumb</td>
+              </tr>
+              <tr>
+                <td><code>TD(3)</code></td>
+                <td><code>Super</code> (<code>LGui</code>)</td>
+                <td><code>Ctrl</code></td>
+                <td>Layer 4, left outer thumb</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-figure-grid">
+          <figure class="prose-figure native-dark">
+            <img src="images/td0.png" alt="Vial tap dance TD(0) configuration: LGui+Space on tap, LGui on hold, 230 ms">
+            <figcaption><code>TD(0)</code>: Spotlight on tap, <code>Cmd</code> on hold.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/td1.png" alt="Vial tap dance TD(1) configuration: Enter on tap, RShift on hold, 230 ms">
+            <figcaption><code>TD(1)</code>: <code>Enter</code> on tap, right <code>Shift</code> on hold.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/td2.png" alt="Vial tap dance TD(2) configuration: Space on tap, Alt on hold, 230 ms">
+            <figcaption><code>TD(2)</code>: <code>Space</code> on tap, <code>Alt</code> on hold.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/td3.png" alt="Vial tap dance TD(3) configuration: Super on tap, Ctrl on hold, 230 ms">
+            <figcaption><code>TD(3)</code>: <code>Super</code> on tap, <code>Ctrl</code> on hold (Linux).</figcaption>
+          </figure>
+        </div>
+
+        <h3>Combos</h3>
+
+        <p>
+          Pressing both inner thumb keys together opens the adjust layer for whichever OS block is active, the classic tri-layer trick implemented as Vial combos instead of <code>LT</code>.
+        </p>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Combo</th>
+                <th>Output</th>
+                <th>Block</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>MO(1)</code> + <code>MO(2)</code></td>
+                <td><code>MO(3)</code></td>
+                <td>macOS (mouse, RGB, OS toggle)</td>
+              </tr>
+              <tr>
+                <td><code>MO(5)</code> + <code>MO(6)</code></td>
+                <td><code>MO(7)</code></td>
+                <td>Linux (mouse)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-figure-grid">
+          <figure class="prose-figure native-dark">
+            <img src="images/comb1.png" alt="Vial combo 1: MO(1) plus MO(2) outputs MO(3)">
+            <figcaption>Combo 1: <code>MO(1)</code> + <code>MO(2)</code> triggers <code>MO(3)</code>.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/comb2.png" alt="Vial combo 2: MO(5) plus MO(6) outputs MO(7)">
+            <figcaption>Combo 2: <code>MO(5)</code> + <code>MO(6)</code> triggers <code>MO(7)</code>.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Macros</h3>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sequence</th>
+                <th>Used on</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>M0</code></td>
+                <td><code>Ctrl+Tab</code></td>
+                <td>Currently unassigned</td>
+              </tr>
+              <tr>
+                <td><code>M1</code></td>
+                <td><code>Ctrl+Shift+Tab</code></td>
+                <td>Currently unassigned</td>
+              </tr>
+              <tr>
+                <td><code>M2</code></td>
+                <td><code>Cmd+Shift+5</code> (macOS screenshot / recording)</td>
+                <td>Layer 1, center key</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-figure-grid">
+          <figure class="prose-figure native-dark">
+            <img src="images/m0.png" alt="Vial macro M0: Ctrl+Tab">
+            <figcaption><code>M0</code>: <code>Ctrl+Tab</code>.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/m1.png" alt="Vial macro M1: Ctrl+Shift+Tab">
+            <figcaption><code>M1</code>: <code>Ctrl+Shift+Tab</code>.</figcaption>
+          </figure>
+          <figure class="prose-figure native-dark">
+            <img src="images/m2.png" alt="Vial macro M2: Cmd+Shift+5">
+            <figcaption><code>M2</code>: <code>Cmd+Shift+5</code> on Layer 1 center key.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Rotary Encoder</h3>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Clockwise</th>
+                <th>Counter-clockwise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 (Base macOS)</td>
+                <td>Volume +</td>
+                <td>Volume -</td>
+              </tr>
+              <tr>
+                <td>1 (Numbers macOS)</td>
+                <td>Brightness +</td>
+                <td>Brightness -</td>
+              </tr>
+              <tr>
+                <td>2 (Symbols macOS)</td>
+                <td>Scroll right</td>
+                <td>Scroll left</td>
+              </tr>
+              <tr>
+                <td>3 (Adjust macOS)</td>
+                <td>RGB mode - (<code>RGB_RMOD</code>)</td>
+                <td>RGB mode + (<code>RGB_MOD</code>)</td>
+              </tr>
+              <tr>
+                <td>4 (Base Linux)</td>
+                <td>Volume +</td>
+                <td>Volume -</td>
+              </tr>
+              <tr>
+                <td>5, 6, 7 (Linux)</td>
+                <td><em>(inactive)</em></td>
+                <td><em>(inactive)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>macOS vs Linux Summary</h2>
+
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>macOS</th>
+                <th>Linux</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Base</td>
+                <td>Layer 0</td>
+                <td>Layer 4</td>
+              </tr>
+              <tr>
+                <td>Numbers / Nav</td>
+                <td>Layer 1</td>
+                <td>Layer 5</td>
+              </tr>
+              <tr>
+                <td>Symbols / F-keys</td>
+                <td>Layer 2</td>
+                <td>Layer 6</td>
+              </tr>
+              <tr>
+                <td>Mouse / Adjust</td>
+                <td>Layer 3</td>
+                <td>Layer 7</td>
+              </tr>
+              <tr>
+                <td>Left outer thumb</td>
+                <td><code>Cmd+Space</code> / <code>Cmd</code></td>
+                <td><code>Super</code> / <code>Ctrl</code></td>
+              </tr>
+              <tr>
+                <td>Extra left home-row mod (nav)</td>
+                <td><code>LAlt</code></td>
+                <td><code>LCtrl</code></td>
+              </tr>
+              <tr>
+                <td>Right outer thumb (nav)</td>
+                <td><code>LGui</code></td>
+                <td><code>LAlt</code></td>
+              </tr>
+              <tr>
+                <td>Media keys (symbols layer)</td>
+                <td><code>Rewind</code> / <code>Fast Fwd</code></td>
+                <td><code>Prev</code> / <code>Next</code></td>
+              </tr>
+              <tr>
+                <td>Screenshot</td>
+                <td><code>M2</code> on Layer 1 center</td>
+                <td>(none)</td>
+              </tr>
+              <tr>
+                <td>RGB controls</td>
+                <td>Layer 3</td>
+                <td>(none)</td>
+              </tr>
+              <tr>
+                <td>Encoder on secondary layers</td>
+                <td>Active</td>
+                <td>Inactive</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Things I Still Want to Clean Up</h2>
+
+        <p>
+          Looking closely at my current <code>.vil</code> file, there are still a few leftovers from older tweaks that I plan to tidy up:
+        </p>
+
+        <ol>
+          <li><strong>Stray <code>MO(3)</code> on Layer 6's inner left thumb:</strong> while inside the Linux block, that drops me into macOS's RGB/toggle layer. The <code>MO(5)</code> + <code>MO(6)</code> combo already covers Linux adjust, so this key is just a leftover.</li>
+          <li><strong>A lone <code>C</code> on Layer 1</strong> (left hand, bottom row, column 3), with no equivalent on Layer 5.</li>
+          <li><strong><code>M0</code> and <code>M1</code> defined but unassigned:</strong> since my browser tab-switching habit is literally <code>Ctrl+Tab</code> and <code>Ctrl+Shift+Tab</code>, it makes sense to bind those macros somewhere handy (like Layer 1) instead of chording them manually.</li>
+          <li><strong>Dead encoder on Layers 5 to 7:</strong> set to <code>KC_NO</code> rather than <code>KC_TRNS</code>, so turning the knob does nothing instead of falling through to Layer 4 volume.</li>
+          <li><strong>Layer 7 is not a full mirror of Layer 3:</strong> it is missing RGB controls and the thumb modifiers (<code>LGui</code>, <code>Space</code>, <code>Enter</code>, <code>Alt</code>) that Layer 3 has.</li>
+        </ol>
+
+        <p>
+          Anyway, that is my whole journey from the CSTC40 to a year deep into the Cheapino v2 and all the layers I rely on every day. Hopefully it gives you a few ideas if you are thinking about trying a cheap split board, and I hope it was worth your time.
+        </p>
+
+        <h2>Links</h2>
+
+        <ul class="prose-refs">
+          <li>My Cheapino v2 Vial files &amp; configs: <a href="https://github.com/joaozinhom/Personal-configs/tree/main/keyboards/cheapinov2" target="_blank" rel="noopener noreferrer">joaozinhom/Personal-configs (keyboards/cheapinov2) ↗</a></li>
+          <li>Cheapino open-source split keyboard: <a href="https://github.com/tompi/cheapino" target="_blank" rel="noopener noreferrer">tompi/cheapino ↗</a></li>
+          <li>Expensivo (wireless sibling by the same creator): <a href="https://github.com/tompi/expensivo" target="_blank" rel="noopener noreferrer">tompi/expensivo ↗</a></li>
+        </ul>
+      </article>
+
+      <a class="back-link" href="../index.html">← Return to Monologues &amp; Notes</a>
+    </main>
+
+    <footer>
+      Chapter III · Monologues &amp; Notes
+    </footer>
+  </div>
+</body>
+</html>
