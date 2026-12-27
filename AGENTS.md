@@ -24,14 +24,13 @@ Guide for AI agents working on Joaozinho's personal website & blog (`https://joa
 
 ## 3. Critical Workarounds & Technical Constraints
 
-1. **Local `file://` Browsing Compatibility (MUST FOLLOW):**
-   - The user tests the site locally by opening `index.html` directly from the filesystem (`file://`), NOT always through a local HTTP server.
-   - Browsers do **not** auto-resolve folder URLs (`links/`, `./`, `../`) to `index.html` over `file://`.
-   - **Always use explicit `index.html` paths in every internal link** (`index.html`, `links/index.html`, `../index.html`, `../notes/index.html`, etc.). This works both locally via `file://` and on GitHub Pages.
+1. **Clean Folder URLs + Local `file://` Browsing Compatibility (MUST FOLLOW):**
+   - Always use clean relative folder paths in internal links (`./`, `../`, `../../`, `links/`, `../notes/`, `my-post/`) with no `index.html` suffix, so URLs on GitHub Pages stay clean (`https://joaozinho.dev/notes/`, etc.).
+   - Include `nav.js` via relative path (`nav.js`, `../nav.js`, `../../nav.js` with `defer`) on every page. Under `file://`, `nav.js` automatically appends `index.html` to relative folder links so direct filesystem opening keeps working; under HTTP/HTTPS, it leaves links untouched and strips `/index.html` from the address bar via `history.replaceState` if someone lands on an old bookmark.
 2. **Relative Asset Paths Only:**
-   - Root pages load `style.css` (and future scripts like `sprites.js`).
-   - First-level sublayers (`links/`, `interests/`, `notes/`) load `../style.css`.
-   - Any nested blog post (e.g., `notes/my-post/index.html`) must use `../../style.css` and `../../index.html`.
+   - Root pages load `style.css` and `nav.js` (plus `sprites.js` on non-reading pages).
+   - First-level sublayers (`links/`, `interests/`, `notes/`) load `../style.css` and `../nav.js`.
+   - Any nested blog post (e.g., `notes/my-post/index.html`) must use `../../style.css`, `../../nav.js`, and `../../` for the Profile link.
    - Never use root-absolute paths like `/style.css` or `/links/` because they break under `file://`.
 3. **GitHub Pages Push Reminder:**
    - Because the user commits/pushes manually, whenever new files or directories are added (e.g., `sprites/`, `notes/<post>/`, `sprites.js`), remind them to explicitly `git add` the new files/folders — `git commit -am` skips untracked files and causes 404s on GitHub Pages.
