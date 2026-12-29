@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go-Horse Vibes in Bitcoin Post-Quantum Proposals · joaozinho.dev</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="book">
+    <header class="running-header">
+      <a class="site-title" href="../../">
+        <svg class="pixel-icon" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#9b84c4"/>
+          <rect x="3" y="3" width="10" height="10" fill="#d4894a"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e6dfd3"/>
+          <rect x="7" y="4" width="2" height="8" fill="#2b2834"/>
+          <rect x="10" y="10" width="2" height="5" fill="#6fa37b"/>
+        </svg>
+        <span>joaozinho.dev</span>
+      </a>
+      <nav class="nav" aria-label="Chapters">
+        <a href="../../">Profile</a>
+        <a href="../../links/">Linktree</a>
+        <a href="../../interests/">Interests</a>
+        <a class="active" href="../">Notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro note-intro">
+        <span class="kicker">Chapter III · Note 005 · Cryptography · Monologue</span>
+        <h1>Go-Horse Vibes in Bitcoin Post-Quantum Proposals</h1>
+      </section>
+
+      <div class="divider" aria-hidden="true">✦</div>
+
+      <article class="prose">
+        <p>
+          To put it bluntly, the more I work with SHRINCS, the stronger the feeling gets that we are trying to build an entire building on top of bricks that have not even dried yet. I know very well that the specification carries draft warnings and explicitly says not to use it in production, and I am not demanding that a draft be ready for mainnet tomorrow. What actually bothers me is that the ecosystem is already treating the stateful and stateless trade-offs as if they had been properly discussed and accepted, stacking POCs, soft-fork proposals, and wallet patches on top of gaps that smell like rushed work. The counter drama on the stateful path is the most visible symptom of this, but looking more calmly, the problem may not be that the counter is an inescapable curse, and rather that we are attacking the problem from the wrong angle instead of steering the architecture toward something simpler and closer to traditional BIP-32.
+        </p>
+
+        <p>
+          When you look at the original motivation behind SHRINCS, the stateful path was clearly meant to be Plan A, the mode almost everyone would use day to day. The idea was to put two schemes under the same 48-byte public key (<code>pk_seed || sl_root || sf_root</code>), letting FXMSS with WOTS+C produce small signatures (starting at 548 bytes in UXMSS or a fixed 660 bytes in BXMSS-8) to save block space, while keeping the stateless path tucked away as Plan B, a 5,777-byte parachute costing around 1.7 million SHA-256 compressions only for the day something went wrong.
+        </p>
+
+        <p>
+          Once the counter drama hit the real world, though, the story started to flip. Today it is becoming an almost implicit assumption (as Project Eleven's own review pointed out) that most implementations will end up running stateless most of the time, because keeping state safe on real hardware is hell. The spec does allow provably disabling the stateful path (by setting <code>sf_root</code> to zeros), yet the entire ecosystem still pays for 48-byte public keys, two verifiers, binding rules, and all the extra specification complexity for a stateful path that almost nobody will dare turn on.
+        </p>
+
+        <p>
+          And that is where the middle-ground irony shows up: the stateless path uses the FIPS 205 algorithms with a non-standard parameter set (cutting the budget from 2<sup>64</sup> down to 2<sup>40</sup> signatures, which in Bitcoin makes sense to drop the signature from 7,856 to 5,777 bytes). Still, if the end state is signing statelessly, we end up with the worst of both worlds: we lose exact FIPS 205 standardization (which helps library reuse and HSM support) while also giving up first-class stateless optimizations like SPHINCS+C or PORS+FP (which the spec itself acknowledges would shave another ~15% off signature size), all because that side was designed as a fallback for a stateful scheme. It makes way more sense to openly debate the trade-offs of a first-class stateless scheme than to inherit the fallback as the default.
+        </p>
+
+        <p>
+          This counter drama, in terms of implementation culture, is going to demand at least the same level of paranoia the industry took years to build around nonces in ECDSA and Schnorr, except in an even worse situation. With nonces, the math also looked clean on paper until people lost funds from reusing <code>k</code> across two different signatures, but for single-party signatures we solved the root problem without mutable state using RFC 6979 and deterministic or hedged nonces in BIP-340. Today you can restore the same seed onto five different devices with zero synchronization and sign distinct messages without drama (the only place nonces turned back into state was interactive schemes like MuSig2 and FROST, and everyone knows what a headache that is).
+        </p>
+
+        <p>
+          For the SHRINCS counter there is no RFC 6979. Determinism does not save global state across backups and multiple devices. And you do not even need a careless user copying a seed to two places (where a collision on leaf 0 happens on the very first signature from each side) for things to blow up: a malicious Man-in-the-Middle, whether a compromised server or a hostile companion app, can intercept the first signature without broadcasting it and return a fake network failure that causes the wallet software to rebuild the transaction with a different <code>nLockTime</code> or fee rate (or pretend it broadcast and nudge the user into an RBF). The specification forbids any rollback by requiring <em>store-then-sign</em>, but the operational point is brutal: in ECDSA or Schnorr with RFC 6979, a mundane retry or error-handling bug in a wallet does not become key compromise; in a naive SHRINCS implementation that only persists the counter after broadcast or reverts the increment on failure, it does. Because the sighash changed, deterministic signing protects nothing. Without anything ever touching the mempool, the attacker holds two distinct signatures on the same leaf in private, runs the offline grind over <code>R</code> and the 16-bit WOTS+C counter, and broadcasts a transaction stealing the funds from that public key before the victim even realizes what happened. Even when following <em>store-then-sign</em> strictly, that same attacker can still induce repeated failures to burn through all 256 leaves of a small tree and force the victim onto the stateless path.
+        </p>
+
+        <p>
+          I spent a while trying to recalibrate in my head how bad the damage actually is when you reuse a WOTS+C leaf, because coming from Bitcoin you automatically think with a BIP-32 mindset where each address is theoretically spent only once. Strictly mathematically, reusing a WOTS+C leaf does not invert SHA-256 to spit out the bytes of your <code>sk_seed</code> or your 12/24 words; what happens is that two different signatures on the same leaf give an attacker enough material to forge valid stateful signatures for any transaction they want under that public key <code>PK</code> (and this has already been demonstrated in practice even in a simple Python PoC, it is not some unreachable textbook attack).
+        </p>
+
+        <p>
+          Here is the detail a lot of people gloss over: <code>SHRINCS.md</code> today defines no HD derivation scheme, subkeys, or subaddresses. It simply takes a 48-byte seed and spits out a single SHRINCS key pair. If a wallet tries to work around that by using one fixed SHRINCS key for the whole account (as even shows up in hybrid proposals like "Fixed SHRINCS + HD-ECC" trying to preserve watch-only <code>xpub</code> derivation on the elliptic-curve leg), messing up the counter once on a standalone SHRINCS output is practically equivalent to losing the entire seed, and in a hybrid it wipes out the post-quantum protection of the entire account in one shot.
+        </p>
+
+        <p>
+          On the other hand, maybe we are overcomplicating the problem because we keep thinking in terms of huge trees and one monolithic key serving everything. If we adopt hardened private-to-private derivation from a single mnemonic (much closer in spirit to traditional BIP-32, deriving many independent SHRINCS subkeys, one per address), the whole equation changes. For the average user, who rarely reuses the same address many times, carrying massive trees stops making sense: we can work with much smaller, pruned trees on both the stateful side (just a few leaves, enough for a normal spend and occasional retries) and the stateless side (aggressively pruning the hypertree, since an ordinary address will never need a 2<sup>40</sup> signature budget). That still does not bring back the convenience of a watch-only wallet using an <code>xpub</code> to generate fresh receive addresses without touching the mnemonic (the UX of pre-generating batches of addresses remains a real headache), and edge cases like RBF on amnesic signers still require care, yet it slashes both the blast radius and the per-key cost. In practice, this model takes the weight of the state drama off the average user's back and leaves the problem concentrated on actors that genuinely reuse addresses at scale, like exchanges and Lightning nodes.
+        </p>
+
+        <p>
+          When you read SHRINCS's own <code>docs/state.md</code>, it becomes obvious that the storage problem was pushed entirely onto wallet developers. The document states that ordinary filesystems, SQL databases, RAM, USB drives, cloud storage, IPFS, Nostr, and even the blockchain itself are not sufficient primary state stores (and in engineering practice, as RFC 10033 also makes clear regarding backups and state, classic tricks like A/B slots, CRC, and HMAC handle torn writes or integrity, but do not stop replay of an older authentic record). Even offloading ideas via Merkle trees and redundancy still rely on at least one rollback-resistant trust anchor, such as a Secure Element or TPM with a real monotonic counter. Without that, the guidance is simply not to sign statefully.
+        </p>
+
+        <p>
+          That immediately knocks out the entire philosophy of stateless, air-gapped signers like Krux and SeedSigner. And falling back to the stateless path on microcontrollers is not free either, because each signature takes around 1.7 million SHA-256 compressions. The spec itself suggests <em>hypertree pruning</em> as a way out for hardware wallets, yet the 82-byte secret key has an explicit field for the stateful structure (<code>sf_structure</code>) and no field at all to encode stateless pruning parameters, even while requiring the wallet to reproduce the exact same pruning strategy on restore. Looking at the institutional side, the cost of stepping outside standards shows up too: a December 2026 survey of 13 HSM vendors found zero supporting SHRINCS, neither stateful nor stateless. Of course you cannot expect immediate vendor support for a brand-new draft, but stepping outside standard FIPS 205 parameters and layering FXMSS + WOTS+C on top makes the road to commercial HSM certification much longer.
+        </p>
+
+        <p>
+          Another strong smell of haste that really bothers me is how formal proofs are being waved around as a badge of maturity. <code>libshrincs</code> showed up as a C implementation paired with formal verification in Rocq (formerly Coq; many people mix it up with Lean, though it is Rocq using VST for the C code and SSProve for the cryptographic reduction), and the authors themselves state clearly that the proofs were produced mostly by LLMs under human guidance. To me, using that as an assurance argument means almost nothing at this stage. First, because <code>libshrincs</code> covers only the isolated WOTS+C leaf, the simplest piece of the whole scheme, leaving out FXMSS, the custom SLH-DSA set, cross-path binding, side-channels, and state management. Second, and more importantly, a proof assistant compiling does not prove that you proved what you actually meant to prove: it only checks logical consistency against whatever formal statement someone wrote inside it. If the security game is poorly modeled, rests on loose assumptions, or hides a subtle LLM hallucination in the specification, Rocq compiles with a smile. Since only a handful of people in the world can read and audit thousands of lines of Rocq/VST/SSProve, throwing LLM-generated proofs on top of a draft ends up looking like rigor theater. Meanwhile, the <code>Security-Analysis</code> PDFs remain unreviewed by peers and the spec itself still has pending test vectors.
+        </p>
+
+        <p>
+          I have nothing against hash-based post-quantum signatures in Bitcoin. Even considering that SHRINCS truncates outputs to 16 bytes, relying solely on SHA-256 makes sense for something that needs to protect value for decades, since a fundamental break of the hash function would wreck the rest of the ecosystem anyway (mining, for instance). My point is to stop pretending the lower building blocks are settled and stop piling complexity onto the upper floors. Instead of rushing to fight over soft forks like Waystone and Hashstone, waving around partial LLM-generated proofs, and pushing impossible state requirements onto ordinary wallets, maybe the simpler and more elegant solution is going back to basics: designing derivation closer to traditional BIP-32 and radically shrinking the trees instead of stacking more patches on top of an unsettled premise.
+        </p>
+
+        <h2>References</h2>
+
+        <ul class="prose-refs">
+          <li>SHRINCS Draft BIP, <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md" target="_blank" rel="noopener noreferrer">SHRINCS Specification (<code>SHRINCS.md</code>) ↗</a> and <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/docs/state.md" target="_blank" rel="noopener noreferrer">State Management Guide (<code>docs/state.md</code>) ↗</a></li>
+          <li>SHRINCS, <a href="https://github.com/SHRINCS/Security-Analysis" target="_blank" rel="noopener noreferrer">Security Analysis Repository ↗</a></li>
+          <li>Project Eleven, <a href="https://research.projecteleven.com/articles/a-review-of-shrincs" target="_blank" rel="noopener noreferrer">A Review of SHRINCS ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/libshrincs-a-c-implementation-with-a-machine-checked-security-proof/2795" target="_blank" rel="noopener noreferrer">libshrincs: A C implementation with a machine-checked security proof (Thread 2795) ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789" target="_blank" rel="noopener noreferrer">Waystone: Bitcoin Cryptography Upgrade Proposal (Thread 3789) ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835" target="_blank" rel="noopener noreferrer">Hashstone: Hashcover + P-521 (Thread 3835) ↗</a></li>
+          <li>Delving Bitcoin, <a href="https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833" target="_blank" rel="noopener noreferrer">SoK: Waystone, Hashcover, and HSM Support (Thread 3833) ↗</a></li>
+          <li>NIST FIPS 205, <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">Stateless Hash-Based Digital Signature Standard (SLH-DSA) ↗</a></li>
+          <li>RFC 10033, <a href="https://www.rfc-editor.org/rfc/rfc10033.html" target="_blank" rel="noopener noreferrer">Hash-Based Signatures: State and Backup Management ↗</a></li>
+        </ul>
+      </article>
+
+      <a class="back-link" href="../">← Return to Monologues &amp; Notes</a>
+    </main>
+
+    <footer>
+      Chapter III · Monologues &amp; Notes
+    </footer>
+  </div>
+  <script src="../../nav.js" defer></script>
+</body>
+</html>
